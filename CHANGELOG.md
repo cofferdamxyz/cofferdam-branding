@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-28 — the Connect pill's motion
+
+- `brand/sections/2-motion.md`, On the website and Reduce Motion: the `cofferdam.ai` "Connect your AI agent" pill moves in the splash's rhythm (its marks arrive one at a time, fan apart on hover, and a drawn check on copy), CSS only (the founder, 2026-11-28). Built in cofferdam-pages.
+
 ## 2026-11-28 — the AIs that connect to Cofferdam AI: Claude, ChatGPT, Grok
 
 - `assets/partners/claude/`, `openai/`, `grok/`: each owner's symbol, byte for byte, on black and on white (Claude's one terracotta spark for both); sources, hashes and the owners' terms in `assets/partners/SOURCES.md`. The founder accepted OpenAI's and SpaceXSI's marks usage terms on 2026-11-28; Anthropic's kit carries none.
