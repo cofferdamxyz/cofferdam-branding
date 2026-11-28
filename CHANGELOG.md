@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-28 — the Connect pill can be dismissed
+
+- `brand/sections/2-motion.md`: on hover or focus a round dismiss button fades in beside the `cofferdam.ai` pill, which slides left to stay centred; dismissed, the pill fades out (the founder, 2026-11-28, after Cloudflare's pill).
+
 ## 2026-11-28 — the Connect pill: a static label and a drawn outline
 
 - `brand/sections/2-motion.md`: the `cofferdam.ai` pill's label is static ("Onboard your agent to Cofferdam") and its outline draws itself once on arrival, as the mark does in the splash, turning ink on hover; the typing is gone, and with it the Geist Mono note in `brand/README.md` (the founder, 2026-11-28).
