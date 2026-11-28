@@ -8,6 +8,7 @@
  *   node scripts/sync.mjs --only=pages --write
  *   node scripts/sync.mjs --only=github --write             # the org profile, into a local clone of cofferdamxyz/.github
  *   node scripts/sync.mjs --only=coworkers --write          # the bots fork (../coworkers); local only, the brand-sync workflow does not open its PRs
+ *   node scripts/sync.mjs --only=web --write                # Cofferdam AI's front ends (../cofferdam-web packages/ui); local only, the repository has no remote yet
  *
  * Run `node scripts/build.mjs` first. Only the files in TARGETS are ever written,
  * and only when their bytes differ; nothing is deleted. Exit code 0 = in sync after
@@ -25,6 +26,9 @@ const repos = {
   pages: path.resolve(ROOT, args.pages ?? '../cofferdam-pages'),
   // The company's bots, a fork of fayazara/coworkers (src/cofferdam/brand/theme.css maps the --cd-* tokens).
   coworkers: path.resolve(ROOT, args.coworkers ?? '../coworkers'),
+  // Cofferdam AI's front ends (workspace decision 0106 rule 20): the console's design layer, packages/ui,
+  // takes the website's sheet, the Geist faces and the marks, as cofferdam-pages does.
+  web: path.resolve(ROOT, args.web ?? '../cofferdam-web'),
   // cofferdamxyz/.github, cloned under another folder name so it doesn't clash with a parent repo's .github/.
   github: path.resolve(ROOT, args.github ?? '../github-profile'),
 };
@@ -73,6 +77,13 @@ const TARGETS = [
   // The bots' faces (tokens/brand.json bots), which src/lib/types.ts gives the preset bots.
   ['coworkers', 'dist/bots/bot-looks.generated.ts', 'src/cofferdam/brand/bot-looks.generated.ts'],
   ...fonts.map((f) => ['coworkers', `fonts/${f}`, `src/cofferdam/brand/fonts/${f}`]),
+  // cofferdam-web's packages/ui (decision 0106 rule 20): the website's sheet, every face with the serif's
+  // licence (the console is a Vite app and loads no Google font: its CSP allows only itself), the marks
+  // and the horizontal lockups.
+  ['web', 'dist/pages/brand.generated.css', 'packages/ui/src/brand/brand.generated.css'],
+  ...[...fonts, 'GeistSerif-OFL.txt'].map((f) => ['web', `fonts/${f}`, `packages/ui/src/brand/fonts/${f}`]),
+  ...LOGOS.map((f) => ['web', `assets/logos/v5/${f}`, `packages/ui/src/brand/logos/${f}`]),
+  ...LOCKUPS.filter((f) => f.startsWith('cofferdam-lockup-horizontal-')).map((f) => ['web', `assets/logos/lockups/${f}`, `packages/ui/src/brand/logos/${f}`]),
   ['github', 'github/profile/README.md', 'profile/README.md'],
   ...profileAssets.map((f) => ['github', `github/profile/assets/${f}`, `profile/assets/${f}`]),
 ];

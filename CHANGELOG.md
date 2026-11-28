@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-28 — a sync target for cofferdam-web
+
+- `scripts/sync.mjs`: a `web` target for `cofferdam-web` (workspace decision 0106 rule 20, the founder: one design language for `cofferdam.xyz` and Cofferdam AI's console). It writes into `packages/ui/src/brand/` the website's sheet (`dist/pages/brand.generated.css`), every face from `fonts/` with Geist Serif's OFL licence, the v5 marks and the horizontal lockups. Until now that repository copied them by hand. `--only=web --write`, local, as for the bots fork; `--web=<path>` points it at a worktree. No token changed. The `cofferdam-brand-sync` skill lists the target.
+
 ## 2026-11-28 — the console opens light; the app follows the system
 
 - `brand/README.md`, Principles: `app.cofferdam.ai` (the Cofferdam AI console) opens light like `cofferdam.ai`, and only the Cofferdam app follows the phone's system scheme; the person can change it everywhere (the founder, 2026-11-28). `web-bg`'s note names the console. No token value changes.
