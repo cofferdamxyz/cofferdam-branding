@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-28 — the Connect pill: a static label and a drawn outline
+
+- `brand/sections/2-motion.md`: the `cofferdam.ai` pill's label is static ("Onboard your agent to Cofferdam") and its outline draws itself once on arrival, as the mark does in the splash, turning ink on hover; the typing is gone, and with it the Geist Mono note in `brand/README.md` (the founder, 2026-11-28).
+
 ## 2026-11-28 — the Connect pill: Geist Mono, and only the button moves
 
 - `brand/README.md`, Typography: the `cofferdam.ai` pill's typed label is Geist Mono, not Geist Serif (Geist Serif's third website use is withdrawn); `brand/sections/2-motion.md`: only the button moves (the typing, the press, the copy); its partner marks stand still in their stack (the founder, 2026-11-28).
