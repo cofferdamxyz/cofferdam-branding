@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-28 — the console opens light; the app follows the system
+
+- `brand/README.md`, Principles: `app.cofferdam.ai` (the Cofferdam AI console) opens light like `cofferdam.ai`, and only the Cofferdam app follows the phone's system scheme; the person can change it everywhere (the founder, 2026-11-28). `web-bg`'s note names the console. No token value changes.
+- Consumers: cofferdam-web's console sets its own default (branch `console-local`); cofferdam-app still opens dark until its default moves to the system scheme (workspace `docs/app/design.md`, Light mode).
+
 ## 2026-11-28 — each website opens in its own theme
 
 - `brand/README.md`, Principles: `cofferdam.xyz` opens dark and `cofferdam.ai` (Cofferdam AI) opens light (the founder, 2026-11-28); neither follows the system, both keep the switch, and the pick is kept per domain. `web-bg`'s note names both sites. No token value changes.
