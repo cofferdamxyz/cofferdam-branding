@@ -41,8 +41,9 @@ const profileAssets = fs.readdirSync(path.join(ROOT, 'github/profile/assets'));
 const fonts = fs.readdirSync(path.join(ROOT, 'fonts')).filter((f) => /\.(woff2?|ttf|otf)$/.test(f));
 // The website's "Built with" strip (cofferdam-pages TrustStrip): each partner's own on-black and
 // on-white files, copied verbatim (assets/partners/SOURCES.md). `x` is not in the strip: it is X's
-// mark for the link to the company's account, in the site's nav and footer.
-const SITE_PARTNERS = ['zkpassport', 'planetscale', 'xmtp', 'expo', 'nextjs', 'x'];
+// mark for the link to the company's account, in the site's nav and footer. `claude`, `openai` and
+// `grok` are the AIs that connect to Cofferdam AI, in the cofferdam.ai "Connect your AI" pill.
+const SITE_PARTNERS = ['zkpassport', 'planetscale', 'xmtp', 'expo', 'nextjs', 'x', 'claude', 'openai', 'grok'];
 const partnerFiles = SITE_PARTNERS.flatMap((p) =>
   fs.readdirSync(path.join(ROOT, 'assets/partners', p)).filter((f) => /-on-(black|white)\.(svg|png)$/.test(f)).map((f) => `${p}/${f}`));
 // The app's credits, the same verbatim files: ZKPassport's at the foot of the Cofferdam Passport result (workspace

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-28 — the AIs that connect to Cofferdam AI: Claude, ChatGPT, Grok
+
+- `assets/partners/claude/`, `openai/`, `grok/`: each owner's symbol, byte for byte, on black and on white (Claude's one terracotta spark for both); sources, hashes and the owners' terms in `assets/partners/SOURCES.md`. The founder accepted OpenAI's and SpaceXSI's marks usage terms on 2026-11-28; Anthropic's kit carries none.
+- `brand/README.md`, Logo: how the three marks may appear (the `cofferdam.ai` "Connect your AI" pill).
+- `scripts/sync.mjs`: the three folders sync to cofferdam-pages `public/partners/`.
+
 ## 2026-11-28 — a sync target for cofferdam-web
 
 - `scripts/sync.mjs`: a `web` target for `cofferdam-web` (workspace decision 0106 rule 20, the founder: one design language for `cofferdam.xyz` and Cofferdam AI's console). It writes into `packages/ui/src/brand/` the website's sheet (`dist/pages/brand.generated.css`), every face from `fonts/` with Geist Serif's OFL licence, the v5 marks and the horizontal lockups. Until now that repository copied them by hand. `--only=web --write`, local, as for the bots fork; `--web=<path>` points it at a worktree. No token changed. The `cofferdam-brand-sync` skill lists the target.
