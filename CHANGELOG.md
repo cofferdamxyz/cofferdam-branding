@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-28 — each website opens in its own theme
+
+- `brand/README.md`, Principles: `cofferdam.xyz` opens dark and `cofferdam.ai` (Cofferdam AI) opens light (the founder, 2026-11-28); neither follows the system, both keep the switch, and the pick is kept per domain. `web-bg`'s note names both sites. No token value changes.
+- Consumers: cofferdam-pages sets each domain's default itself (branch `cofferdam-ai-site`, `c4a9692`); nothing to sync.
+
 ## 2026-11-28 — the brand is monochrome (tokens v9, brand v9)
 
 - Workspace decision 0104, questions 1 and 2 ruled by the founder: "abandoning accent colors in favor of monochrome, no more Base colors, Cerulean, Self green", with the tokens pointed at ink and all artwork monochrome.
