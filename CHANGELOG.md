@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-28 — the Connect pill: Geist Mono, and only the button moves
+
+- `brand/README.md`, Typography: the `cofferdam.ai` pill's typed label is Geist Mono, not Geist Serif (Geist Serif's third website use is withdrawn); `brand/sections/2-motion.md`: only the button moves (the typing, the press, the copy); its partner marks stand still in their stack (the founder, 2026-11-28).
+
 ## 2026-11-28 — the Connect pill types its phrases in Geist Serif
 
 - `brand/README.md`, Typography: Geist Serif's third website use, the `cofferdam.ai` pill's typed label; `brand/sections/2-motion.md`: the typing loop and its Reduce Motion fallback, and the stack spreading while the pointer is anywhere on the pill (no lift of a single chip), the founder, 2026-11-28.
