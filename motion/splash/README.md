@@ -24,6 +24,7 @@ All timings live in `SPLASH_TIMING` (splashMath.ts). Draw order is `PIECE_ORDER`
 ## Notes
 - The pieces are animated as `Path` `d` strings (`wipePath`), never as `Polygon` `points`: react-native-svg turns points into a path only on React render, so animated props on a Polygon never reach the screen. First run on a device 2026-10-11 (cofferdam-app).
 - Respects the system "reduce motion" setting (shows the finished mark briefly, then exits).
-- Dark mode uses the dark palette from the icon previews.
+- The ground and the pieces are greyscale in both themes (decision 0104): paper grey with dark grey tones in light, charcoal with light grey tones in dark, the same as the app icon.
+- `cofferdam-splash-preview*.mp4`, `cofferdam-splash-preview.gif` and `preview-keyframes.png` are not yet re-rendered and still show the old blue ground; `python3 scripts/render-previews.py` (needs Playwright and ffmpeg) brings them up to date.
 - If your SDK's splash plugin insists on an image, use a 1x1 transparent PNG.
 - Written against current Expo/Reanimated APIs but not yet run on a device: test on iOS and Android dev builds.

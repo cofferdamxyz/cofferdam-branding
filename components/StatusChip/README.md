@@ -1,7 +1,7 @@
 A pill that shows an in-flight process and its outcome: Getting ready → Setting up → Ready (or Failed).
 
 ## When to use
-Account setup and other short, multi-step background work the person is waiting on. In-flight states are neutral (`fg-muted` on a `border` outline) with a pulsing dot; **Ready** takes the accent (`accent` text, `accent-dim` fill, `accent-border`); **Failed** takes `danger`.
+Account setup and other short, multi-step background work the person is waiting on. In-flight states are neutral (`fg-muted` on a `border` outline) with a pulsing dot; **Ready** reads in ink (`fg` text on its low-alpha fill and hairline; decision 0104); **Failed** takes `danger`.
 
 ## The consumer provides
 `status`: `'reserving' | 'deploying' | 'ready' | 'failed'`, and optionally a `label` to replace the default wording. The app's current labels ("Reserving address", "Deploying") break the no-jargon rule; ship these instead.

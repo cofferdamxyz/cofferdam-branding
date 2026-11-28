@@ -6,7 +6,7 @@
 Reads dist/brand.resolved.json, dist/tokens.css, components/Cover/preview.html, the v5 geometry, the textures,
 fonts and Base partner logos. Needs Playwright (Chromium) and Pillow. Writes:
 
-  assets/github/avatar-enterprise-{light,dark}.{svg,png}   enterprise + cofferdamxyz org: the colour icon tile
+  assets/github/avatar-enterprise-{light,dark}.{svg,png}   enterprise + cofferdamxyz org: the icon tile (greyscale since decision 0104, so the same art as CofferdamDev's)
   assets/github/avatar-cofferdamdev-{light,dark}.{svg,png} the CofferdamDev account: the greyscale tile
   github/profile/assets/banner-{light,dark}.png            org profile header (the design-system cover, 2x)
   github/profile/assets/base-lockup-{white,black}.svg      "Built on Base." credit (copied, never redrawn)

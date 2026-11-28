@@ -4,7 +4,7 @@ The single source of truth for the Cofferdam brand: tokens, guidelines, assets, 
 
 ```
 tokens/tokens.json        colours (dark + light), type, spacing, radii, shadows, opacity — Design System format
-tokens/brand.json         accent options, wallpapers, motion, defaults, website accent/texture
+tokens/brand.json         wallpapers, motion, defaults, website focus ring/texture, the retired accent options (Ink only)
 themes/seasonal/*.json    dated overlays (Christmas example included, disabled)
 brand/                    the brand book (README.md + sections/)
 assets/                   logos (v5 + legacy, Lockkeeper's mark), wallpapers, website textures, partner marks (Base, Self), social profile art
@@ -57,7 +57,7 @@ Node 20+, no dependencies.
 ## Decisions recorded here (2026-10-10)
 
 - Neutral ladder: the app's — pure black / paper white. The website keeps `web-bg` #0a0a0a in dark as a documented exception (sticky-nav separation).
-- Dark default accent: **Cerulean** on app and website (the site moves off Lime). Light: **Base Blue**.
+- Dark default accent: **Cerulean** on app and website (the site moves off Lime). Light: **Base Blue**. Superseded on 2026-11-28 by decision 0104: the brand is monochrome, with no accent.
 - Typeface: **Geist + Geist Mono** everywhere (the app moves off the system font and drops the stale Self faces).
 - Logo: the v5 interlocking-brackets mark (added the same day); the coffer-and-seal mark is retired.
 

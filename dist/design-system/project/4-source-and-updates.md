@@ -5,7 +5,7 @@ This design system is generated from the **cofferdam-branding** repository (`cof
 | Change | Where |
 |---|---|
 | A colour, size, radius, shadow | `tokens/tokens.json` |
-| Accent options, wallpapers, motion, defaults | `tokens/brand.json` |
+| Wallpapers, motion, defaults | `tokens/brand.json` |
 | A seasonal look | `themes/seasonal/<id>.json` |
 | Guidelines and voice | `brand/README.md`, `brand/sections/` |
 | Logos, wallpapers, textures, partner marks | `assets/` |

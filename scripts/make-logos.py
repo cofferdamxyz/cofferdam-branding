@@ -31,8 +31,24 @@ WORD = 'Cofferdam'
 
 
 def tokens():
+    """Colour tokens by name, aliases ("{other-token}", per theme) resolved as the build resolves them."""
     t = json.load(open(P('tokens', 'tokens.json')))
-    return {x['name']: x['value'] for x in t['color']['tokens']}
+    raw = {x['name']: x['value'] for x in t['color']['tokens']}
+    themes = [th['id'] for th in t['color']['themes']]
+
+    def per_theme(v):
+        return v if isinstance(v, dict) else {th: v for th in themes}
+
+    def resolve(name, theme, seen=()):
+        v = per_theme(raw[name]).get(theme, per_theme(raw[name])[themes[0]])
+        if isinstance(v, str) and v.startswith('{') and v.endswith('}'):
+            ref = v[1:-1]
+            if ref in seen:
+                raise ValueError('alias loop at ' + name)
+            return resolve(ref, theme, seen + (name,))
+        return v
+
+    return {n: {th: resolve(n, th) for th in themes} for n in raw}
 
 
 def geometry():

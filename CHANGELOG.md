@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-11-28 — the brand is monochrome (tokens v9, brand v9)
+
+- Workspace decision 0104, questions 1 and 2 ruled by the founder: "abandoning accent colors in favor of monochrome, no more Base colors, Cerulean, Self green", with the tokens pointed at ink and all artwork monochrome.
+- Tokens: `accent`, `accent-dim`, `accent-border` and `identity` are ink (`fg` and its alphas) in both themes, kept as names only while cofferdam-app's un-swept screens read them; `info` is `fg-muted`. The eight Base swatches (`base-blue` … `base-pink`) and `self-teal` are removed: the app's `palette` export is empty and the website CSS emits no `--base-*` or `--self-teal`. `chain-tile*` are neutral greys.
+- `brand.json`: the accent options are one Ink option per scheme (`ink`, `ink-light`), and the defaults point at them, so a stored Cerulean falls back to Ink. The website's `--brand` (its focus ring) is ink. The bots' face colours are greys (`mark-mono-*`) with `fg` trims.
+- Artwork: the app icon and launch splash are the greyscale tile (`splash-bg` #1C1D21 / #EBEBED, `splash-gradient-*` = `tile-mono-*`, the `mark-*` tones = `mark-mono-*`). `motion/splash/` follows (`cofferdamMark.ts`, `CofferdamSplash.tsx`, `app.json.snippet`); the toned mark files and the on-dark lockups carry the grey tones; the GitHub enterprise avatars, the X profile picture and the icon previews are re-rendered.
+- The Christmas example changes copy and artwork, never colour. `scripts/make-logos.py` resolves token aliases.
+- The brand book, its sections, the asset pages, the component readmes and the brand skills describe monochrome.
+- Not yet re-rendered: the splash preview videos and keyframes (`python3 scripts/render-previews.py` needs ffmpeg) and the bots' pictures (`scripts/render-bots/render.sh` needs esbuild in the coworkers fork).
+- Consumers: cofferdam-app and cofferdam-pages need the sync; the app's new icon and native splash also need a prebuild and a rebuild.
+
 ## 2026-11-27 — the website's phone in three.js; no push-in; shorter loops
 
 - `brand/sections/5-footage.md`, On the page: the films play on a plain phone the site draws in three.js (cofferdam-pages `PhoneStage`), on a studio stage, pale in light and near black in dark; as the page scrolls the camera moves in towards the screen and the phone turns to face it (the founder, 2026-11-27, after Bleap's films). The flat device frame and its tilt are gone. Edit: the push-in is set aside, nothing zooms inside the screen. What we film: the hero is the map opening on the live listing (the founder: "the biggest selling point"), Open to work the Work Profile and the job history, AI chat's reply shown by about 5 s.

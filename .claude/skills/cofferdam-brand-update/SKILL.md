@@ -1,6 +1,6 @@
 ---
 name: cofferdam-brand-update
-description: Change the Cofferdam brand itself — a colour, type style, spacing or radius step, accent option, wallpaper, logo, font or guideline — in the cofferdam-branding repo, validate it, and ship it to the app, the website and the design-system artifact. Use when someone asks to update, add or remove anything in the brand.
+description: Change the Cofferdam brand itself — a colour, type style, spacing or radius step, wallpaper, logo, font or guideline — in the cofferdam-branding repo, validate it, and ship it to the app, the website and the design-system artifact. Use when someone asks to update, add or remove anything in the brand.
 ---
 
 # Updating the Cofferdam brand
@@ -12,7 +12,7 @@ The repository is the single source of truth. cofferdam-app, cofferdam-pages and
 | Change | Edit |
 |---|---|
 | Colour, type style, spacing, radius, shadow, opacity | `tokens/tokens.json` |
-| Accent options, wallpapers, motion, defaults, website accent/texture | `tokens/brand.json` |
+| Wallpapers, motion, defaults, the retired accent options, website focus ring/texture | `tokens/brand.json` |
 | A dated seasonal look | `themes/seasonal/<id>.json` — use `cofferdam-seasonal-theme` |
 | Guidelines, voice, rules | `brand/README.md`, `brand/sections/*.md` |
 | Logo / wallpaper / texture / partner mark | `assets/…` (copy the real file; never redraw) |
@@ -22,7 +22,7 @@ The repository is the single source of truth. cofferdam-app, cofferdam-pages and
 
 - `tokens/tokens.json` is in the Design System format: every family is a LIST of `{name, value, usage}`; colours per theme as `{ "dark": …, "light": … }` (dark first — light inherits dark when missing); aliases as `"{other-token}"`.
 - Names: `[A-Za-z0-9][A-Za-z0-9_.-]*`, unique across families. Every token has a usage note naming where it's used and, for text colours, the grounds it reads on.
-- Base palette values are locked (brand.base.org). Don't change them; add a new option only from that palette.
+- The brand is monochrome (decision 0104): ink, the neutral ladder and the greyscale mark and tile, with `danger`, `warning` and `success` for real states only. Don't add a hue, a swatch or an accent option; a change that would needs the founder's ruling first.
 - Colours: hex or `rgb()/rgba()`. No `var()`, `color-mix()` or named colours.
 - Renaming a token breaks consumers: add the new one, migrate, then remove the old one in a later change.
 
@@ -30,7 +30,7 @@ The repository is the single source of truth. cofferdam-app, cofferdam-pages and
 
 ```bash
 node scripts/build.mjs --check      # names, aliases, files, contrast
-node scripts/build.mjs --verbose    # full contrast + accent tables
+node scripts/build.mjs --verbose    # full contrast tables
 node scripts/build.mjs              # write dist/
 node scripts/sync.mjs               # dry run: which consumer files would change
 python3 scripts/make-logos.py       # if a mark-* / mark-mono-* / fg token changed (the build flags stale logo files)

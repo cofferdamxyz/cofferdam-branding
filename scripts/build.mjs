@@ -160,7 +160,7 @@ for (const theme of Object.keys(colors)) {
     const bc = Math.min(...['bg', 'card', 'surface-2'].map((g) => contrast(parseColor(colors[theme]['border-control']), parseColor(colors[theme][g]))));
     if (bc < 3) errors.push(`contrast ${theme}:border-control is ${bc}:1 — needs ≥ 3:1 on bg, card and surface-2`);
   }
-  // Mark faces must read as graphics (3:1): greyscale mark on bg / surface-2; dark colour mark on the navy tile.
+  // Mark faces must read as graphics (3:1): greyscale mark on bg / surface-2; the tile's tones (mark-*, greyscale since decision 0104) on the splash grounds.
   const markGrounds = [['mark-mono-', ['bg', 'surface-2', 'tile-mono-from', 'tile-mono-to']], ...(theme === 'dark' ? [['mark-', ['splash-bg', 'splash-gradient-from', 'splash-gradient-to']]] : [])];
   for (const [prefix, grounds] of markGrounds) {
     for (const piece of ['a-stem', 'a-arm', 'b-stem', 'b-arm']) {
@@ -374,7 +374,7 @@ export type BotLookId = keyof typeof BOT_LOOKS;
 write('dist/bots/bot-looks.generated.ts', botsTs);
 
 // 5b. React Native module — keys match cofferdam-app/src/lib/theme.ts exactly.
-const APP_KEYS = ['bg', 'surface', 'surface-2', 'card', 'card-border', 'border', 'border-control', 'divider', 'fg', 'fg-muted', 'fg-muted-2', 'fg-dim', 'accent', 'accent-dim', 'accent-border', 'identity', 'danger', 'danger-dim', 'danger-border', 'warning', 'success', 'info', 'base-blue', 'overlay', 'scrim', 'glass-scrim', 'chain-tile', 'chain-tile-testnet', 'chain-tile-edge', 'chain-mark'];
+const APP_KEYS = ['bg', 'surface', 'surface-2', 'card', 'card-border', 'border', 'border-control', 'divider', 'fg', 'fg-muted', 'fg-muted-2', 'fg-dim', 'accent', 'accent-dim', 'accent-border', 'identity', 'danger', 'danger-dim', 'danger-border', 'warning', 'success', 'info', 'overlay', 'scrim', 'glass-scrim', 'chain-tile', 'chain-tile-testnet', 'chain-tile-edge', 'chain-mark'];
 const appPalette = (theme) =>
   '{\n' + APP_KEYS.map((k) => `  ${camel(k)}: '${colors[theme][k].startsWith('#') ? colors[theme][k].toUpperCase() : colors[theme][k]}',`).join('\n') + '\n}';
 const rnShadow = (s) => {
@@ -404,10 +404,9 @@ export const darkColors = ${appPalette('dark')};
 
 export const lightColors: typeof darkColors = ${appPalette('light')};
 
-/** Official Base palette + Self teal (theme-neutral swatches; Self teal has a light variant). */
-export const palette = {
-${tokens.color.tokens.filter((t) => t.name.startsWith('base-') || t.name === 'self-teal').map((t) => `  ${camel(t.name)}: { dark: '${colors.dark[t.name].toUpperCase()}', light: '${colors.light[t.name].toUpperCase()}' },`).join('\n')}
-} as const;
+/** Retired (decision 0104): the brand is monochrome and carries no Base or Self swatches. Kept as an empty
+ *  export only so a consumer that still imports it builds; remove it with the app's last reader. */
+export const palette = {} as const;
 
 export const spacing = {
 ${tokens.spacing.tokens.filter((t) => !t.name.startsWith('space-section')).map((t) => `  ${camel(t.name.replace('space-', ''))}: ${px(t.value)},`).join('\n')}
@@ -518,10 +517,6 @@ const pages = `${HEADER('/*')} */
    Then point the shadcn variables at the --cd-* tokens (see cofferdam-branding/.claude/skills/cofferdam-brand-sync). */
 
 :root {
-  /* Official Base palette (locked) + Self teal. Raw swatches — components read --brand. */
-${tokens.color.tokens.filter((t) => t.name.startsWith('base-')).map((t) => `  --${t.name}: ${colors.light[t.name]};`).join('\n')}
-  --self-teal: ${colors.dark['self-teal']};
-
   /* Light theme */
 ${cdVars('light')}
 ${brandFor('light')}

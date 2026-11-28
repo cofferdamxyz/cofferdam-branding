@@ -1,7 +1,7 @@
 {
-  "brandVersion": 8,
-  "tokensVersion": 8,
-  "commit": "fcdb628",
+  "brandVersion": 9,
+  "tokensVersion": 9,
+  "commit": "b2befc3",
   "season": null,
   "builtFor": "11-28",
   "colors": {
@@ -19,39 +19,30 @@
       "fg-muted": "#b0b4ba",
       "fg-muted-2": "#6c7079",
       "fg-dim": "#3f434a",
-      "accent": "#3c8aff",
-      "accent-dim": "rgba(60, 138, 255, 0.14)",
-      "accent-border": "rgba(60, 138, 255, 0.32)",
-      "identity": "#3c8aff",
+      "accent": "#ffffff",
+      "accent-dim": "rgba(255, 255, 255, 0.14)",
+      "accent-border": "rgba(255, 255, 255, 0.32)",
+      "identity": "#ffffff",
       "danger": "#ff8b7a",
       "danger-dim": "rgba(255, 139, 122, 0.10)",
       "danger-border": "rgba(255, 139, 122, 0.32)",
       "warning": "#ffc857",
       "success": "#7ce3a2",
-      "info": "#7ab8ff",
+      "info": "#b0b4ba",
       "overlay": "rgba(0, 0, 0, 0.6)",
       "scrim": "rgba(0, 0, 0, 0.85)",
       "glass-scrim": "rgba(20, 21, 24, 0.55)",
-      "chain-tile": "#0a0b1a",
-      "chain-tile-testnet": "#1c1f2e",
-      "chain-tile-edge": "#3a3f66",
+      "chain-tile": "#0a0a0b",
+      "chain-tile-testnet": "#1c1d21",
+      "chain-tile-edge": "#2a2d32",
       "chain-mark": "#ffffff",
-      "base-blue": "#0000ff",
-      "base-cerulean": "#3c8aff",
-      "base-tan": "#b8a581",
-      "base-yellow": "#ffd12f",
-      "base-green": "#66c800",
-      "base-lime": "#b6f569",
-      "base-red": "#fc401f",
-      "base-pink": "#fea8cd",
-      "self-teal": "#00ffb6",
-      "splash-bg": "#121a33",
-      "splash-gradient-from": "#1b2645",
-      "splash-gradient-to": "#0b1124",
-      "mark-a-stem": "#b5cff7",
-      "mark-a-arm": "#dce9ff",
-      "mark-b-stem": "#5a97f2",
-      "mark-b-arm": "#7db2ff",
+      "splash-bg": "#1c1d21",
+      "splash-gradient-from": "#26272c",
+      "splash-gradient-to": "#141518",
+      "mark-a-stem": "#c4c4ca",
+      "mark-a-arm": "#dedee2",
+      "mark-b-stem": "#82828a",
+      "mark-b-arm": "#9a9aa1",
       "mark-mono-a-stem": "#c4c4ca",
       "mark-mono-a-arm": "#dedee2",
       "mark-mono-b-stem": "#82828a",
@@ -73,16 +64,16 @@
       "fg-muted": "#595959",
       "fg-muted-2": "#8a8a8a",
       "fg-dim": "#b8b8b8",
-      "accent": "#0000ff",
-      "accent-dim": "rgba(0, 0, 255, 0.08)",
-      "accent-border": "rgba(0, 0, 255, 0.22)",
-      "identity": "#3c8aff",
+      "accent": "#1a1a1a",
+      "accent-dim": "rgba(26, 26, 26, 0.08)",
+      "accent-border": "rgba(26, 26, 26, 0.22)",
+      "identity": "#1a1a1a",
       "danger": "#cc2818",
       "danger-dim": "rgba(204, 40, 24, 0.08)",
       "danger-border": "rgba(204, 40, 24, 0.32)",
       "warning": "#b8860b",
       "success": "#1a8c4a",
-      "info": "#2563eb",
+      "info": "#595959",
       "overlay": "rgba(0, 0, 0, 0.5)",
       "scrim": "rgba(0, 0, 0, 0.7)",
       "glass-scrim": "rgba(255, 255, 255, 0.65)",
@@ -90,22 +81,13 @@
       "chain-tile-testnet": "#ffffff",
       "chain-tile-edge": "#d8d8d8",
       "chain-mark": "#000000",
-      "base-blue": "#0000ff",
-      "base-cerulean": "#3c8aff",
-      "base-tan": "#b8a581",
-      "base-yellow": "#ffd12f",
-      "base-green": "#66c800",
-      "base-lime": "#b6f569",
-      "base-red": "#fc401f",
-      "base-pink": "#fea8cd",
-      "self-teal": "#00a37a",
-      "splash-bg": "#3c8aff",
-      "splash-gradient-from": "#60a6ff",
-      "splash-gradient-to": "#2262e8",
-      "mark-a-stem": "#cfe2ff",
-      "mark-a-arm": "#eaf3ff",
-      "mark-b-stem": "#a3c8ff",
-      "mark-b-arm": "#bdd7ff",
+      "splash-bg": "#ebebed",
+      "splash-gradient-from": "#f7f7f8",
+      "splash-gradient-to": "#dcdce0",
+      "mark-a-stem": "#2e2e33",
+      "mark-a-arm": "#18181b",
+      "mark-b-stem": "#6e6e76",
+      "mark-b-arm": "#55555c",
       "mark-mono-a-stem": "#2e2e33",
       "mark-mono-a-arm": "#18181b",
       "mark-mono-b-stem": "#6e6e76",
@@ -292,76 +274,16 @@
   },
   "accents": [
     {
-      "id": "cerulean",
-      "name": "Cerulean",
+      "id": "ink",
+      "name": "Ink",
       "scheme": "dark",
-      "color": "#3C8AFF"
+      "color": "#FFFFFF"
     },
     {
-      "id": "yellow",
-      "name": "Yellow",
-      "scheme": "dark",
-      "color": "#FFD12F"
-    },
-    {
-      "id": "green",
-      "name": "Green",
-      "scheme": "dark",
-      "color": "#66C800"
-    },
-    {
-      "id": "lime",
-      "name": "Lime Green",
-      "scheme": "dark",
-      "color": "#B6F569"
-    },
-    {
-      "id": "red",
-      "name": "Red",
-      "scheme": "dark",
-      "color": "#FC401F"
-    },
-    {
-      "id": "pink",
-      "name": "Pink",
-      "scheme": "dark",
-      "color": "#FEA8CD"
-    },
-    {
-      "id": "tan",
-      "name": "Tan",
-      "scheme": "dark",
-      "color": "#B8A581"
-    },
-    {
-      "id": "teal",
-      "name": "Self Teal",
-      "scheme": "dark",
-      "color": "#00FFB6"
-    },
-    {
-      "id": "base-blue-l",
-      "name": "Base Blue",
+      "id": "ink-light",
+      "name": "Ink",
       "scheme": "light",
-      "color": "#0000FF"
-    },
-    {
-      "id": "cerulean-l",
-      "name": "Cerulean",
-      "scheme": "light",
-      "color": "#3C8AFF"
-    },
-    {
-      "id": "red-l",
-      "name": "Red",
-      "scheme": "light",
-      "color": "#FC401F"
-    },
-    {
-      "id": "teal-l",
-      "name": "Self Teal",
-      "scheme": "light",
-      "color": "#00A37A"
+      "color": "#1A1A1A"
     }
   ],
   "backgrounds": [
@@ -441,8 +363,8 @@
   "defaults": {
     "scheme": "dark",
     "accent": {
-      "dark": "cerulean",
-      "light": "base-blue-l"
+      "dark": "ink",
+      "light": "ink-light"
     },
     "homeBackground": "plain-dark",
     "lockBackground": "plain-dark"
@@ -453,8 +375,8 @@
       "light": "marble"
     },
     "brandAccent": {
-      "dark": "base-cerulean",
-      "light": "base-blue"
+      "dark": "fg",
+      "light": "fg"
     },
     "headlines": {
       "$comment": "Website headlines scale fluidly above `title` (brand README, Typography). Each grows linearly from its type role's size at `from` to `max` at `to`, keeps the role's weight, and keeps the negative tracking of `display` in em so it holds at every size. scripts/build.mjs writes them to the website CSS as --cd-headline-*.",
@@ -574,26 +496,26 @@
     "engineering": {
       "name": "Engineering",
       "shape": "rectangle",
-      "color": "#3c8aff",
-      "trimColor": "#b5cff7"
+      "color": "#dedee2",
+      "trimColor": "#ffffff"
     },
     "security": {
       "name": "Security",
       "shape": "hexagon",
       "color": "#c4c4ca",
-      "trimColor": "#3c8aff"
+      "trimColor": "#ffffff"
     },
     "ops": {
       "name": "Ops",
       "shape": "square",
-      "color": "#b8a581",
-      "trimColor": "#3c8aff"
+      "color": "#9a9aa1",
+      "trimColor": "#ffffff"
     },
     "marketing": {
       "name": "Marketing",
       "shape": "circle",
-      "color": "#fea8cd",
-      "trimColor": "#3c8aff"
+      "color": "#82828a",
+      "trimColor": "#ffffff"
     }
   }
 }

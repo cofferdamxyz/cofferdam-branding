@@ -1,6 +1,6 @@
 # Proposal: a website intro that replays the launch splash
 
-Status: **adopted** (2026-10-21, workspace decision 0050, closing OD-13): the intro as proposed, the mark's slanted square as the reveal shape, first visit per session. The rule lives in `brand/sections/2-motion.md` (On the website, Intro) and the values in `tokens/brand.json` → `motion.webIntro`; this file is kept as the design rationale.
+Status: **adopted** (2026-10-21, workspace decision 0050, closing OD-13): the intro as proposed, the mark's slanted square as the reveal shape, first visit per session. The rule lives in `brand/sections/2-motion.md` (On the website, Intro) and the values in `tokens/brand.json` → `motion.webIntro`; this file is kept as the design rationale. Since 2026-11-28 the splash ground is the greyscale tile in both themes (decision 0104), not the navy and Cerulean described below.
 
 ## Why
 

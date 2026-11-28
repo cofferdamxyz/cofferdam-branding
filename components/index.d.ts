@@ -31,7 +31,7 @@ export interface AvatarProps {
   source?: string | null;
   /** Display name — initials are derived from its first two words. */
   name?: string | null;
-  /** Self.xyz-bound → accent ✓ badge bottom-right. */
+  /** Self.xyz-bound → ink ✓ badge bottom-right. */
   verified?: boolean;
   /** sm 28 · md 40 · lg 64 · xl 96. Default md. */
   size?: 'sm' | 'md' | 'lg' | 'xl';
@@ -69,9 +69,9 @@ export declare function GlassSurface(props: GlassSurfaceProps): JSX.Element;
 export interface CofferdamMarkProps {
   /** Rendered size in px (square, 1024 viewBox incl. clear space). Default 32. */
   size?: number;
-  /** ink = single colour, currentColor / color (default) · mono = mark-mono-* greys · tones = mark-* fills (navy/black grounds, or with tile). */
+  /** ink = single colour, currentColor / color (default) · mono = mark-mono-* greys · tones = mark-* fills (the same greys as mono since decision 0104). */
   tone?: 'ink' | 'mono' | 'tones';
-  /** Draw the app-icon tile behind the mark: "brand" (or true) = splash gradient + mark-* tones; "mono" = tile-mono-* + mark-mono-* (light views that also show proof, tinted icons). Overrides tone. */
+  /** Draw the app-icon tile behind the mark: "brand" (or true) = splash gradient + mark-* tones; "mono" = tile-mono-* + mark-mono-* (the same greys; tinted icons). Overrides tone. */
   tile?: boolean | 'brand' | 'mono';
   /** CSS colour for tone="ink". */
   color?: string;

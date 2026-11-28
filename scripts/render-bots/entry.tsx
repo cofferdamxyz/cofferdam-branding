@@ -10,7 +10,7 @@ createRoot(document.getElementById("root")!).render(
     shape={(q.get("shape") ?? "rectangle") as any}
     state={state}
     size={size}
-    color={q.get("color") ?? "#3c8aff"}
+    color={q.get("color") ?? "#ffffff"}
     trimColor={q.get("trim") ?? "#b5cff7"}
     screenColor="#e8f2ff"
     paused
