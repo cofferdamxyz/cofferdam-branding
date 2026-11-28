@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-28 — the Connect pill's marks as a stack
+
+- `brand/README.md`, `assets/partners/SOURCES.md`: the three AI marks may sit in round chips that overlap at their rims (the founder, 2026-11-28), never a logo over another; `brand/sections/2-motion.md`: the stack spreads under the pointer and the chip under it comes to the front and lifts.
+
 ## 2026-11-28 — the Connect pill's motion
 
 - `brand/sections/2-motion.md`, On the website and Reduce Motion: the `cofferdam.ai` "Connect your AI agent" pill moves in the splash's rhythm (its marks arrive one at a time, fan apart on hover, and a drawn check on copy), CSS only (the founder, 2026-11-28). Built in cofferdam-pages.
