@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-28 — the Connect pill types its phrases in Geist Serif
+
+- `brand/README.md`, Typography: Geist Serif's third website use, the `cofferdam.ai` pill's typed label; `brand/sections/2-motion.md`: the typing loop and its Reduce Motion fallback, and the stack spreading while the pointer is anywhere on the pill (no lift of a single chip), the founder, 2026-11-28.
+
 ## 2026-11-28 — the Connect pill's marks as a stack
 
 - `brand/README.md`, `assets/partners/SOURCES.md`: the three AI marks may sit in round chips that overlap at their rims (the founder, 2026-11-28), never a logo over another; `brand/sections/2-motion.md`: the stack spreads under the pointer and the chip under it comes to the front and lifts.
