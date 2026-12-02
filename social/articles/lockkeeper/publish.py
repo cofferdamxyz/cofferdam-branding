@@ -356,7 +356,8 @@ def main():
         assert len(alt[name]) <= 1000, '%s: alt text is %d characters, X takes 1,000' % (name, len(alt[name]))
 
     post = re.sub(r'<!--.*?-->', '', open(os.path.join(HERE, 'launch-post.md')).read(), flags=re.S).strip()
-    counted = len(post.replace('ARTICLE_LINK', 'x' * 23))
+    # X counts every link as 23 characters, whatever its length.
+    counted = len(re.sub(r'https?://\S+', 'x' * 23, post.replace('ARTICLE_LINK', 'x' * 23)))
     assert counted <= 280, 'the launch post is %d characters' % counted
 
     open(os.path.join(HERE, 'paste.html'), 'w').write(paste_page(title, [b for b in blocks if b[0] != 'title'], alt, post))

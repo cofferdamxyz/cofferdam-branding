@@ -158,10 +158,10 @@ A tool that every agent on your repositories talks to is worth attacking, so Loc
 
 Every client reaches Lockkeeper the same way, over HTTPS with a Cloudflare Access service token in two headers. Give each client its own token. The samples below read the token's id and secret from `CLIENT_ID` and `CLIENT_SECRET`.
 
-**Claude Code.** The repository's `claude-code/` folder has two pieces, and you can use either or both.
+**Claude Code.** The repository's [`claude-code/`](https://github.com/cofferdamxyz/lockkeeper/tree/main/claude-code) folder has two pieces, and you can use either or both.
 
 - **The MCP server** gives a session seven tools: `brief`, `claim`, `renew_claim`, `release_claim`, `check`, `in_flight` and `landing_order`. The agent calls them when it decides to.
-- **The hooks** make it automatic. At session start the session reads the brief for its repository. Before `git commit` and `git push` it reads the check. If a push would collide with what just landed on `main`, the hook holds that push once and says why, so the session rebases first; the same push goes through the second time.
+- **The hooks** ([`claude-code/hooks/lockkeeper.mjs`](https://github.com/cofferdamxyz/lockkeeper/blob/main/claude-code/hooks/lockkeeper.mjs), one Node script with no dependencies) make it automatic. At session start the session reads the brief for its repository. Before `git commit` and `git push` it reads the check. If a push would collide with what just landed on `main`, the hook holds that push once and says why, so the session rebases first; the same push goes through the second time.
 
 The hook is the one place anything is ever held, and it fails open. Without its settings it says nothing and exits, each request gives up after four seconds, and `LOCKKEEPER_PUSH=inform` turns the hold off and keeps only the context, so it can never be the reason a session is stuck.
 
@@ -200,7 +200,7 @@ You need a Cloudflare account with Workers, D1, Vectorize, Workers AI and Zero T
 4. **Create the D1 database and the Vectorize index with its `repo` metadata index, apply the migrations, put the App's key as a secret, and deploy.**
 5. **Name your CI job**, so that a head your CI never ran on is not called green because some other app reported success.
 
-The [README](https://github.com/cofferdamxyz/lockkeeper#run-your-own) has every command, and `DESIGN.md` has every rule of the advising pass and what is stored for how long. The tests run against a faked GitHub and a faked Access team, with no secret.
+The [README](https://github.com/cofferdamxyz/lockkeeper#run-your-own) has every command, and [`DESIGN.md`](https://github.com/cofferdamxyz/lockkeeper/blob/main/DESIGN.md) has every rule of the advising pass and what is stored for how long. The tests run against a faked GitHub and a faked Access team, with no secret.
 
 ## What it does not give you
 
@@ -220,6 +220,8 @@ Awareness is a weaker promise than a lock, on purpose. It is worth being exact a
 4. **Then turn the comment on**, and compare what Clef advised with what you actually landed.
 
 None of it stops anyone from working. That is the point: the service that every agent asks is one that can be wrong, slow or down without costing anyone their work.
+
+The code, the README and the design document are on GitHub, under the MIT licence: [github.com/cofferdamxyz/lockkeeper](https://github.com/cofferdamxyz/lockkeeper).
 
 This article is also on the Cofferdam blog, with the diagrams at full size: https://cofferdam.xyz/blog/lockkeeper
 
