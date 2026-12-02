@@ -11,7 +11,7 @@
 
   Differences from the blog post, because X's editor has no table, sub-heading or block quote: the table of the
   four moments is a list, the three client sub-headings are bold lead-ins, the advice comment is a text code
-  sample, and the code samples are rewrapped to 60 columns. Otherwise the text is the post's: change both together.
+  sample, and the code samples are rewrapped to 60 columns with no line ending in a backslash (X's editor dropped the rest of the article after such a sample on 2026-12-02; publish.py refuses one). Otherwise the text is the post's: change both together.
 
   "In short" is the post's `summary` frontmatter, word for word: change both together.
 
@@ -156,7 +156,7 @@ A tool that every agent on your repositories talks to is worth attacking, so Loc
 
 ## Use it from your tools
 
-Every client reaches Lockkeeper the same way, over HTTPS with a Cloudflare Access service token in two headers. Give each client its own token. The samples below read the token's id and secret from `CLIENT_ID` and `CLIENT_SECRET`.
+Every client reaches Lockkeeper the same way, over HTTPS with a Cloudflare Access service token in two headers. Give each client its own token. The samples below read the token's id and secret from `CLIENT_ID` and `CLIENT_SECRET`, and the second reuses the first one's headers.
 
 **Claude Code.** The repository's [`claude-code/`](https://github.com/cofferdamxyz/lockkeeper/tree/main/claude-code) folder has two pieces, and you can use either or both.
 
@@ -168,22 +168,22 @@ The hook is the one place anything is ever held, and it fails open. Without its 
 **Any other agent, script or CI job.** It is a small HTTP API. A brief before starting:
 
 ```sh
-curl -s "$LOCKKEEPER_URL/v1/brief?repo=api\
-&paths=src/routes/export.ts&goal=stream+the+export" \
-  -H "CF-Access-Client-Id: $CLIENT_ID" \
-  -H "CF-Access-Client-Secret: $CLIENT_SECRET"
+H1="CF-Access-Client-Id: $CLIENT_ID"
+H2="CF-Access-Client-Secret: $CLIENT_SECRET"
+U="$LOCKKEEPER_URL/v1/brief?repo=api"
+U="$U&paths=src/routes/export.ts&goal=stream+the+export"
+curl -s -H "$H1" -H "$H2" "$U"
 ```
 
 A check before a push, with your merge base and the files you changed:
 
 ```sh
 BASE=$(git merge-base HEAD origin/main)
-curl -s -X POST "$LOCKKEEPER_URL/v1/check" \
-  -H "CF-Access-Client-Id: $CLIENT_ID" \
-  -H "CF-Access-Client-Secret: $CLIENT_SECRET" \
-  -H "Content-Type: application/json" \
-  -d '{"repo":"api","base":"'"$BASE"'",
-       "paths":["src/routes/export.ts"]}'
+BODY=$(printf '{"repo":"api","base":"%s",' "$BASE")
+BODY="$BODY"'"paths":["src/routes/export.ts"]}'
+H3="Content-Type: application/json"
+U="$LOCKKEEPER_URL/v1/check"
+curl -s -H "$H1" -H "$H2" -H "$H3" -d "$BODY" "$U"
 ```
 
 The answer's `text` is ready to hand to a model; `collisions` lists the files that moved under you. Any other MCP client can use the same seven tools at `/mcp`.

@@ -344,6 +344,9 @@ def main():
     blocks = parse(md)
     title = next(v for k, v in blocks if k == 'title')
     codes = [v for k, v in blocks if k == 'code']
+    for code in codes:
+        # X's editor lost everything after a sample whose line ended in a backslash (2026-12-02).
+        assert not any(l.rstrip().endswith('\\') for l in code.split('\n')), 'a code line ends in a backslash: ' + code.split('\n')[0]
     assert len(codes) == len(CODE), 'article.md has %d code samples, CODE names %d' % (len(codes), len(CODE))
     for label, code in zip(CODE, codes):
         for ln in code.split('\n'):
