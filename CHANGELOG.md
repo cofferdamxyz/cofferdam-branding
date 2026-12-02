@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-02 — the X Article for the Lockkeeper post
+
+- `social/articles/lockkeeper/`: the article from the blog post `cofferdam.xyz/blog/lockkeeper`, its launch post, a 5:2 cover in the XMTP article's shape with Lockkeeper's white mark, and Lockkeeper's four README diagrams rendered again at 3200x2400 (`render.py` imports `social/diagrams/lockkeeper/render.py`); `publish.py` writes `paste.html` for X's editor. Not yet on X.
+
 ## 2026-11-28 — the Connect pill can be dismissed
 
 - `brand/sections/2-motion.md`: on hover or focus a round dismiss button fades in beside the `cofferdam.ai` pill, which slides left to stay centred; dismissed, the pill fades out (the founder, 2026-11-28, after Cloudflare's pill).
