@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-03 — desktop wallpapers
+
+- New `assets/desktop/`: two monochrome desktop wallpapers in dark and light, at 5120×2880 and 3456×2234. **Tile** is the greyscale icon tile's sweep (`tile-mono-*`) with the greyscale mark (`mark-mono-*`) in the middle; **Ink** is the plain ground (`bg`) with the single-ink mark (`fg`). Picked by the founder from four directions (tile, edge, stone, ink).
+- `scripts/render-desktop.py` renders them from `dist/brand.resolved.json` and the v5 geometry, all vector; the asset group `brand/asset-groups/Desktop.md` reaches the Design System through the build.
+- No token value changed; nothing to sync.
+
 ## 2026-12-02 — the X Article for the Lockkeeper post
 
 - `social/articles/lockkeeper/`: the article from the blog post `cofferdam.xyz/blog/lockkeeper`, its launch post, a 5:2 cover in the XMTP article's shape with Lockkeeper's white mark, and Lockkeeper's four README diagrams rendered again at 3200x2400 (`render.py` imports `social/diagrams/lockkeeper/render.py`); `publish.py` writes `paste.html` for X's editor. Not yet on X.

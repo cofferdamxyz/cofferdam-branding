@@ -12,6 +12,7 @@
 | `partners/x/` | X's own mark, white (`x-logo-on-black.svg`) and black (`x-logo-on-white.png`), from X's brand toolkit; synced to `cofferdam-pages/public/partners/x/` | Only as the link to the company's account on X (the website's nav and footer). Never recolour; source and terms in `partners/SOURCES.md` |
 | `coins/` | The coins the app's money is in: `usdc.svg` and `brs.svg`, one file each for both themes (USDC from Circle's brand kit, BRS from nora.finance); synced to `cofferdam-pages/public/coins/` | Sources and how `brs.svg` was put together in `coins/SOURCES.md`; never recolour |
 | `social/` | The X profile header (1500×500) and picture (400×400), and the picture that closes a thread (`x-thread-end.png`, 16:9), rendered by `scripts/render-social.py` from `social/x-header.html` and `social/x-thread-end.html` | Upload as is; dark only |
+| `desktop/` | Desktop wallpapers, the greyscale tile and the ink mark, dark and light, at 5120×2880 and 3456×2234, rendered by `scripts/render-desktop.py` | Fill screen; monochrome |
 
 The full Base Brand Guidelines PDF stays in `cofferdam-app/assets/base/`.
 

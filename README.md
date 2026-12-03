@@ -18,6 +18,7 @@ scripts/make-lockkeeper-logo.py  Lockkeeper's mark and lockup (assets/logos/lock
 scripts/render-previews.py icon previews, splash videos and keyframes in current tones
 scripts/render-github.py  GitHub avatars and the org-profile banners
 scripts/render-social.py  the X profile header and picture, and the picture that closes a thread (assets/social/), from social/x-header.html and social/x-thread-end.html
+scripts/render-desktop.py desktop wallpapers (assets/desktop/): the greyscale tile and the ink mark, dark and light
 github/profile/          the cofferdamxyz organisation profile README (synced to the .github repo)
 dist/                     generated — committed so consumers can diff it
 .claude/skills/           cofferdam-design · cofferdam-brand-update · cofferdam-seasonal-theme · cofferdam-brand-sync
@@ -50,6 +51,7 @@ node scripts/sync.mjs --write               # copy generated files into them
 python3 scripts/make-logos.py               # after a mark-* / mark-mono-* change (needs fontTools + brotli)
 python3 scripts/render-previews.py          # after a mark or splash change (needs Playwright + ffmpeg)
 python3 scripts/render-social.py            # the X header and picture, after a texture, type or icon-tile change (needs Playwright)
+python3 scripts/render-desktop.py           # the desktop wallpapers, after a tile, mark or ground change (needs Playwright)
 ```
 
 Node 20+, no dependencies.
