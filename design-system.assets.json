@@ -4,14 +4,14 @@
     "assets/logos/v5/cofferdam-mark-v5.svg": {
       "group": "Logos",
       "name": "cofferdam-mark-v5.svg",
-      "blob": "f9d7f59983a67f349725fed32f62144c",
+      "blob": "09abd4e6f7a090cca7286f29059f7bba",
       "size": 2931,
       "type": "image/svg+xml"
     },
     "assets/logos/v5/cofferdam-mark-v5-on-dark.svg": {
       "group": "Logos",
       "name": "cofferdam-mark-v5-on-dark.svg",
-      "blob": "d34b42b1bb2cc77c4916eeed488af300",
+      "blob": "3ce49d2bf9f3128ea1f222a2033ca4bc",
       "size": 2931,
       "type": "image/svg+xml"
     },
@@ -53,15 +53,15 @@
     "assets/logos/v5/preview-light-dark-mono.png": {
       "group": "Logos",
       "name": "preview-light-dark-mono.png",
-      "blob": "2c27d0f2c756f88c489cde7cccb873bc",
-      "size": 334834,
+      "blob": "06018c5fe04a7bb1b44bc00595ada0b9",
+      "size": 210205,
       "type": "image/png"
     },
     "assets/logos/v5/preview-sizes.png": {
       "group": "Logos",
       "name": "preview-sizes.png",
-      "blob": "c318365359d7749710e41585d84e58ca",
-      "size": 126393,
+      "blob": "3ac1fff05014fee64991e13b9decad5c",
+      "size": 100366,
       "type": "image/png"
     },
     "assets/logos/legacy/cofferdam-mark.svg": {
@@ -256,8 +256,8 @@
     "assets/logos/lockups/cofferdam-lockup-horizontal-on-dark.svg": {
       "group": "Logos",
       "name": "lockups/cofferdam-lockup-horizontal-on-dark.svg",
-      "blob": "a966488f89aa59c14b87fd71a6613c7c",
-      "size": 7222,
+      "blob": "4c47d48f8fa36aa6c2c009379b6b4271",
+      "size": 7263,
       "type": "image/svg+xml"
     },
     "assets/logos/lockups/cofferdam-lockup-horizontal-on-light.svg": {
@@ -284,8 +284,8 @@
     "assets/logos/lockups/cofferdam-lockup-stacked-on-dark.svg": {
       "group": "Logos",
       "name": "lockups/cofferdam-lockup-stacked-on-dark.svg",
-      "blob": "ea642012f758fdfa4779ca86c327f7cf",
-      "size": 7222,
+      "blob": "19cc9f1e3e532ba9e99910e2ed7ef564",
+      "size": 7263,
       "type": "image/svg+xml"
     },
     "assets/logos/lockups/cofferdam-lockup-stacked-on-light.svg": {
@@ -319,15 +319,15 @@
     "assets/github/avatar-enterprise-light.png": {
       "group": "GitHub",
       "name": "avatar-enterprise-light.png",
-      "blob": "820cb8fa1308fe14069b16cf61484224",
-      "size": 354703,
+      "blob": "1b63ff049c26fa247ea5b39690a8b71e",
+      "size": 190482,
       "type": "image/png"
     },
     "assets/github/avatar-enterprise-dark.png": {
       "group": "GitHub",
       "name": "avatar-enterprise-dark.png",
-      "blob": "e70117a1975b62dd276ba89765630150",
-      "size": 288830,
+      "blob": "e4f1fe211bf715acf3e2d8a05b662cf0",
+      "size": 192206,
       "type": "image/png"
     },
     "assets/github/avatar-cofferdamdev-light.png": {
@@ -347,15 +347,85 @@
     "github/profile/assets/banner-light.png": {
       "group": "GitHub",
       "name": "banner-light.png",
-      "blob": "561f4dfc5a49bfcbc5a01d9249a9b759",
-      "size": 281768,
+      "blob": "09cd3ac8910309e01b10cf1f0695df95",
+      "size": 280039,
       "type": "image/png"
     },
     "github/profile/assets/banner-dark.png": {
       "group": "GitHub",
       "name": "banner-dark.png",
-      "blob": "8fe0274a11b93987e7a38c3daf256504",
-      "size": 477064,
+      "blob": "686725a8badf75573e7eb885abc98331",
+      "size": 449822,
+      "type": "image/png"
+    },
+    "assets/social/x-header.png": {
+      "group": "Social",
+      "name": "x-header.png",
+      "blob": "82c3652a295946102af08e379fce02aa",
+      "size": 299304,
+      "type": "image/png"
+    },
+    "assets/social/x-avatar.png": {
+      "group": "Social",
+      "name": "x-avatar.png",
+      "blob": "5e97d4aa7bc10d3eeec38db22c6ac87e",
+      "size": 35822,
+      "type": "image/png"
+    },
+    "assets/desktop/cofferdam-tile-dark-5120x2880.png": {
+      "group": "Desktop",
+      "name": "cofferdam-tile-dark-5120x2880.png",
+      "blob": "e623cb0423fb16695f919ca4bfdac615",
+      "size": 1518008,
+      "type": "image/png"
+    },
+    "assets/desktop/cofferdam-tile-light-5120x2880.png": {
+      "group": "Desktop",
+      "name": "cofferdam-tile-light-5120x2880.png",
+      "blob": "33542d74d6ec3c2e7f57f9a1bf6a0841",
+      "size": 1744267,
+      "type": "image/png"
+    },
+    "assets/desktop/cofferdam-ink-dark-5120x2880.png": {
+      "group": "Desktop",
+      "name": "cofferdam-ink-dark-5120x2880.png",
+      "blob": "af854c356af357a6992804a29679c301",
+      "size": 56996,
+      "type": "image/png"
+    },
+    "assets/desktop/cofferdam-ink-light-5120x2880.png": {
+      "group": "Desktop",
+      "name": "cofferdam-ink-light-5120x2880.png",
+      "blob": "1cfa400074ba7def2c00bc2a729ec6fb",
+      "size": 57548,
+      "type": "image/png"
+    },
+    "assets/desktop/cofferdam-tile-dark-3456x2234.png": {
+      "group": "Desktop",
+      "name": "cofferdam-tile-dark-3456x2234.png",
+      "blob": "b8cd6f5a3eaf50d098cbe49b48496f79",
+      "size": 928809,
+      "type": "image/png"
+    },
+    "assets/desktop/cofferdam-tile-light-3456x2234.png": {
+      "group": "Desktop",
+      "name": "cofferdam-tile-light-3456x2234.png",
+      "blob": "ca1dde4a19c778f81ee83267e6b4cf40",
+      "size": 1036092,
+      "type": "image/png"
+    },
+    "assets/desktop/cofferdam-ink-dark-3456x2234.png": {
+      "group": "Desktop",
+      "name": "cofferdam-ink-dark-3456x2234.png",
+      "blob": "a138cc2689e71bcda9ce30f854e14165",
+      "size": 33241,
+      "type": "image/png"
+    },
+    "assets/desktop/cofferdam-ink-light-3456x2234.png": {
+      "group": "Desktop",
+      "name": "cofferdam-ink-light-3456x2234.png",
+      "blob": "b2b80b2ae7f00994aebddb57a220df44",
+      "size": 33560,
       "type": "image/png"
     }
   }
