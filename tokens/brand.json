@@ -222,30 +222,34 @@
     }
   },
   "bots": {
-    "$comment": "The company bots' faces (the coworkers fork at bots.cofferdam.xyz): the robot-heads package's head, one shape per bot so they tell apart by outline before colour at 20 px. shell and trim name colour tokens, read from the base tokens in the dark theme, in both themes and every season, as a logo is; the LEDs keep the package's own white. scripts/render-bots/render.sh draws the GitHub pictures from these, and the build writes dist/bots/bot-looks.generated.ts for the bots app.",
+    "$comment": "The company bots' faces (the coworkers fork at bots.cofferdam.xyz): the robot-heads package's head, one shape per bot so they tell apart by outline before colour at 20 px. Each face keeps a colour of its own, the one exception to the monochrome brand (decision 0104, the founder 2026-12-08: \"they need color\"): shell is a locked Base palette hex, never a token any screen could read, and trim names a colour token read in the dark theme; neither a theme nor a season changes a face, as a logo is. The LEDs keep the package's own white. scripts/render-bots/render.sh draws the GitHub pictures from these, and the build writes dist/bots/bot-looks.generated.ts for the bots app.",
     "engineering": {
       "name": "Engineering",
       "shape": "rectangle",
-      "shell": "mark-mono-a-arm",
-      "trim": "fg"
+      "shell": "#3c8aff",
+      "trim": "fg",
+      "$shell": "Base Cerulean, the blue that holds on dark (Base Blue #0000ff reads 2.4:1 there)"
     },
     "security": {
       "name": "Security",
       "shape": "hexagon",
-      "shell": "mark-mono-a-stem",
-      "trim": "fg"
+      "shell": "#ffd12f",
+      "trim": "fg",
+      "$shell": "Base Yellow"
     },
     "ops": {
       "name": "Ops",
       "shape": "square",
-      "shell": "mark-mono-b-arm",
-      "trim": "fg"
+      "shell": "#66c800",
+      "trim": "fg",
+      "$shell": "Base Green"
     },
     "marketing": {
       "name": "Marketing",
       "shape": "circle",
-      "shell": "mark-mono-b-stem",
-      "trim": "fg"
+      "shell": "#fc401f",
+      "trim": "fg",
+      "$shell": "Base Red"
     }
   },
   "season": {

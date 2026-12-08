@@ -7,10 +7,10 @@
 #
 # Each bot's shape and colours come from `bots` in tokens/brand.json, read
 # resolved from dist/brand.resolved.json (run `node scripts/build.mjs` first):
-#   engineering  rectangle, shell mark-mono-a-arm, trim fg
-#   security     hexagon, shell mark-mono-a-stem, trim fg
-#   ops          square, shell mark-mono-b-arm, trim fg
-#   marketing    circle, shell mark-mono-b-stem, trim fg   (greys since decision 0104; dark-theme values)
+#   engineering  rectangle, shell #3c8aff (Base Cerulean), trim fg
+#   security     hexagon, shell #ffd12f (Base Yellow), trim fg
+#   ops          square, shell #66c800 (Base Green), trim fg
+#   marketing    circle, shell #fc401f (Base Red), trim fg   (the founder, 2026-12-08; trims dark-theme values)
 # The bots app reads the same looks from dist/bots/bot-looks.generated.ts.
 # `idle-transparent` is the head alone on transparency, the GitHub App's logo.
 #

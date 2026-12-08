@@ -1,7 +1,7 @@
 {
   "brandVersion": 9,
   "tokensVersion": 9,
-  "commit": "5e597d2",
+  "commit": "fd0be3c",
   "season": null,
   "builtFor": "12-08",
   "colors": {
@@ -496,25 +496,25 @@
     "engineering": {
       "name": "Engineering",
       "shape": "rectangle",
-      "color": "#dedee2",
+      "color": "#3c8aff",
       "trimColor": "#ffffff"
     },
     "security": {
       "name": "Security",
       "shape": "hexagon",
-      "color": "#c4c4ca",
+      "color": "#ffd12f",
       "trimColor": "#ffffff"
     },
     "ops": {
       "name": "Ops",
       "shape": "square",
-      "color": "#9a9aa1",
+      "color": "#66c800",
       "trimColor": "#ffffff"
     },
     "marketing": {
       "name": "Marketing",
       "shape": "circle",
-      "color": "#82828a",
+      "color": "#fc401f",
       "trimColor": "#ffffff"
     }
   }

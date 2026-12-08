@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-08 — the bots' faces keep their colours
+
+- The founder, 2026-12-08: the bots' faces "need color", the one exception to the monochrome brand (decision 0104). `tokens/brand.json` `bots`: Engineering Base Cerulean `#3c8aff` (Base's blue that holds on dark; Base Blue `#0000ff` reads 2.4:1 there), Ops Base Green `#66c800`, Security Base Yellow `#ffd12f`, Marketing Base Red `#fc401f`, trims `fg` (white) as before. The shell is a locked Base hex, not a token: no swatch token comes back, so no screen can read these colours.
+- `scripts/build.mjs`: a bot's shell must be one of the Base palette's locked hexes (the build lists them and fails on any other); the trim still names a token. `dist/bots/bot-looks.generated.ts` and `dist/brand.resolved.json` carry the new colours; the other outputs change only their source commit.
+- `assets/github/bot-*.png` re-rendered with `scripts/render-bots/render.sh` (all 16, every bot's states and its transparent App logo). Upload each `bot-<bot>-idle-transparent.png` to its GitHub App by hand (coworkers `DEPLOYMENT.md`).
+- `brand/README.md` names the exception; `brand/asset-groups/GitHub.md` and the renderer's header follow. Synced into coworkers (`--only=coworkers`).
+
 ## 2026-12-08 — the website's `--brand` resolves again
 
 - `scripts/build.mjs`, `brandFor`: `dist/pages/brand.generated.css` wrote `--brand: var(--fg)` since the monochrome turn (decision 0104), but that sheet declares only `--cd-*` names, so `--brand` computed empty on the website (its focus outline and `--color-brand`). It now writes `var(--cd-fg)` in `:root` and `.dark`. `dist/tokens.css` keeps the bare `--fg`, which it declares; no other output referenced the missing name. Sync `--only=pages` (coworkers worked around it in 4f876a9).

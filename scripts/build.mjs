@@ -121,8 +121,12 @@ for (const f of tokens.type.fonts) if (!fs.existsSync(path.join(ROOT, f.file))) 
 const tokenNames = new Set(tokens.color.tokens.map((t) => t.name));
 for (const a of brand.accents) if (!tokenNames.has(a.token)) errors.push(`accent ${a.id} points at unknown token ${a.token}`);
 for (const b of brand.backgrounds) for (const k of ['image', 'webTexture']) if (b[k] && !fs.existsSync(path.join(ROOT, b[k]))) errors.push(`background ${b.id}: missing ${b[k]}`);
-// The bots' faces (brand.json bots): robot-heads' four shapes, one per bot, colours from the
-// base tokens read in the dark theme (a bot's face is a logo: neither a theme nor a season changes it).
+// The bots' faces (brand.json bots): robot-heads' four shapes, one per bot. The shell is a locked
+// Base palette hex (brand.base.org/color), the faces' own colour and the one exception to the
+// monochrome brand (decision 0104, the founder 2026-12-08); the trim names a token read in the dark
+// theme. A bot's face is a logo: neither a theme nor a season changes it.
+const BASE_PALETTE = { blue: '#0000ff', cerulean: '#3c8aff', tan: '#b8a581', yellow: '#ffd12f', green: '#66c800', lime: '#b6f569', red: '#fc401f', pink: '#fea8cd' };
+const BASE_HEXES = new Set(Object.values(BASE_PALETTE));
 let baseColors = {};
 try {
   baseColors = resolveColors(baseTokens.color);
@@ -132,8 +136,9 @@ const botLooks = {};
 for (const [id, b] of Object.entries(brand.bots ?? {}).filter(([k]) => !k.startsWith('$'))) {
   if (!BOT_SHAPES.includes(b.shape)) errors.push(`bot ${id}: shape "${b.shape}" is not one of ${BOT_SHAPES.join(', ')}`);
   if (Object.values(botLooks).some((o) => o.shape === b.shape)) errors.push(`bot ${id}: shape "${b.shape}" is taken by another bot`);
-  for (const k of ['shell', 'trim']) if (!tokenNames.has(b[k])) errors.push(`bot ${id}: ${k} points at unknown token ${b[k]}`);
-  botLooks[id] = { name: b.name, shape: b.shape, color: baseColors.dark?.[b.shell], trimColor: baseColors.dark?.[b.trim] };
+  if (!BASE_HEXES.has(String(b.shell).toLowerCase())) errors.push(`bot ${id}: shell ${b.shell} is not a Base palette hex (${[...BASE_HEXES].join(', ')})`);
+  if (!tokenNames.has(b.trim)) errors.push(`bot ${id}: trim points at unknown token ${b.trim}`);
+  botLooks[id] = { name: b.name, shape: b.shape, color: String(b.shell).toLowerCase(), trimColor: baseColors.dark?.[b.trim] };
 }
 
 // Contrast: text tokens on the grounds they are documented for. Pairs the
