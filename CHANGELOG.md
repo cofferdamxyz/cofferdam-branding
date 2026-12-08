@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 — the website's `--brand` resolves again
+
+- `scripts/build.mjs`, `brandFor`: `dist/pages/brand.generated.css` wrote `--brand: var(--fg)` since the monochrome turn (decision 0104), but that sheet declares only `--cd-*` names, so `--brand` computed empty on the website (its focus outline and `--color-brand`). It now writes `var(--cd-fg)` in `:root` and `.dark`. `dist/tokens.css` keeps the bare `--fg`, which it declares; no other output referenced the missing name. Sync `--only=pages` (coworkers worked around it in 4f876a9).
+
 ## 2026-12-03 — desktop wallpapers
 
 - New `assets/desktop/`: two monochrome desktop wallpapers in dark and light, at 5120×2880 and 3456×2234. **Tile** is the greyscale icon tile's sweep (`tile-mono-*`) with the greyscale mark (`mark-mono-*`) in the middle; **Ink** is the plain ground (`bg`) with the single-ink mark (`fg`). Picked by the founder from four directions (tile, edge, stone, ink).

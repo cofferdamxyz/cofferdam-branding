@@ -477,7 +477,8 @@ const cdVars = (theme) =>
 const brandFor = (theme) => {
   const tokenName = effBrand.web.brandAccent[theme];
   const hex = colors[theme][tokenName];
-  return `  --brand: var(--${tokenName});\n  --brand-dim: ${withAlpha(hex, effBrand.accentAlpha.dim)};\n  --brand-border: ${withAlpha(hex, effBrand.accentAlpha.border)};`;
+  // The website sheet declares only --cd-* names (dist/tokens.css alone has the bare --fg).
+  return `  --brand: var(--cd-${tokenName});\n  --brand-dim: ${withAlpha(hex, effBrand.accentAlpha.dim)};\n  --brand-border: ${withAlpha(hex, effBrand.accentAlpha.border)};`;
 };
 const textureFor = (theme) => {
   const id = effBrand.web.texture[theme];
