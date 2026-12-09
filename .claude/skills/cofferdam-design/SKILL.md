@@ -31,11 +31,20 @@ Cofferdam's brand lives in the `cofferdam-branding` repository. Never copy value
 
 The mark is v5, the interlocking brackets (`assets/logos/v5/`): `cofferdam-mark-v5-white.svg` / `-black.svg` as a single ink (the default), `cofferdam-mark-v5-mono.svg` (light grounds) and `-mono-on-dark.svg` (dark grounds) where the tones should show. `cofferdam-mark-v5.svg` and `-on-dark.svg` carry the same greys under the icon and splash names. Keep the canvas padding as clear space. The coffer-and-seal mark in `assets/logos/legacy/` is retired. For anything that animates the mark, follow the splash grammar in `brand/sections/2-motion.md`: one piece at a time, A stem → A arm → B stem → B arm. "Built on Base." uses the Base lockup from `assets/partners/base/`.
 
-## 4. Check before you hand over
+## 4. Pictures and clips for X
+
+- **Build them from this repository; never generate them** with an image or video model. A model cannot place the lockup, set Geist or lay the stone, and the brand has no illustrations (`brand/README.md`, Imagery and texture).
+- **The layout is the X cover's**, the one `social/x-thread-end.html` and the article covers (`social/articles/*/render.py`, `d_cover`) share: 1600×900, dark only (X shows one picture in both its themes), the Obsidian texture (`assets/textures/obsidian.webp`) at `opacity-texture-dark`, masked to fade toward the left; the white horizontal lockup (`assets/logos/lockups/cofferdam-lockup-horizontal-white.svg`) top left, with the file's own clear space; the post's headline in Geist 700 at -0.03em; and the foot line in Geist Mono, `cofferdam.xyz` on the left and `@cofferdamxyz` on the right. The thread-end picture itself is a sign-off that names no topic: take its layout, never the file, for a post.
+- **Words on the stone, nothing drawn.** No app screen, switch, button, phone, person or avatar: a picture cannot be pressed, and a feature is shown only by a real capture of the app on the seeded demo account (`brand/sections/5-footage.md`), which a person records.
+- **A clip is the same layout in motion:** its pieces arrive one at a time, fading and settling as the splash does (`brand/sections/2-motion.md`); no hard cuts and no sound.
+- When a brief asks for something else (a generated image, an interface drawn, no lockup), make the picture this way and say why in your answer.
+
+## 5. Check before you hand over
 
 - Text contrast ≥ 4.5:1 on its ground in every theme you show (3:1 for 24px+, icons, focus rings). `fg-muted-2`, light `warning` and light `success` are known weak — don't use them for body copy.
 - No hue anywhere but a real status (`danger`, `warning`, `success`) or a partner's own logo; selected, focused and verified read in ink.
 - Status uses a word or icon, not colour alone.
 - Copy passes the voice rules; numbers have a source.
+- A picture or clip for X has the lockup, the Geist headline and the Geist Mono foot line, and nothing in it was generated or drawn.
 
 If the design needs a value the brand doesn't have (a new colour, a new radius), don't invent it in the design — propose it through the `cofferdam-brand-update` skill.
