@@ -42,11 +42,11 @@ So COBRA uses CBO only as a reference: to see which jobs Brazil names and to mea
 
 - **occupations_ptBR.csv** (3,039 rows): ESCO's occupation columns, plus the Brazilian preferred label, alternatives, the label's source and the CBO 2002 code
 - **skills_ptBR.csv** (13,939 rows): ESCO's skill columns, plus the Brazilian columns
-- **labels_ptBR.csv** (50,148 rows): one Brazilian label per row, with its role, its source and who decided it
+- **labels_ptBR.csv** (45,059 rows): one Brazilian label per row, with its role, its source and who decided it
 - **skillGroups_ptBR.csv** (640 rows): ESCO's skill groups with Brazilian names
 - **Relations and ISCO-08 groups:** ESCO's relations as they are; ISCO-08 groups with IBGE's Brazilian names
 
-2,921 occupations and 13,666 skills have a Brazilian preferred label. The rest keep ESCO's European Portuguese label, marked as such, never a guessed one.
+2,920 occupations and 13,666 skills have a Brazilian preferred label. The rest keep ESCO's European Portuguese label, marked as such, never a guessed one.
 
 ## How the labels were made
 
@@ -54,22 +54,24 @@ So COBRA uses CBO only as a reference: to see which jobs Brazil names and to mea
 2. **Checked by rule.** A label is held when it is another concept's label anywhere in ESCO, when two concepts claim it, when it is a group title, when it joins two labels in one, or when an embedding model finds it nearer another concept than its own, against bars set by ESCO's own labels.
 3. **Reviewed by a second model.** Occupation labels that pass the checks are reviewed by GPT Astra 6.3; skill labels by an open model (Qwen3 32B), with GPT Astra 6.3 deciding where they disagree. A label is kept only when the checks and the review agree, and every row says how it was decided.
 4. **A formal register, with the market's words beside it.** Preferred labels use the words Brazilian Portuguese writes as its own. Where the market says it in English, a formal title leads and the market term stays as an alternative: "Instalador de sistemas de chuveiros automáticos de incêndio", with "Instalador de sprinklers" beside it.
-5. **The titles ads and CVs use.** A second pass asked for the other ways ads and CVs name each occupation: "Auxiliar de ...", "Encarregado de ...", short forms. 13,481 of them passed the same checks and reviews.
-6. **Titles from the market.** Titles that current Brazilian job ads use, seen in at least three postings, became alternative labels where three model families named the same occupation and the checks passed: 263 titles. Only the title goes in, never an ad's text, employer, place or link.
+5. **The titles ads and CVs use.** A second pass asked for the other ways ads and CVs name each occupation: "Auxiliar de ...", "Encarregado de ...", short forms. 8,560 of them passed the same checks and reviews.
+6. **Titles from the market.** Titles that current Brazilian job ads use, seen in at least three postings, became alternative labels where three model families named the same occupation, the checks passed and a strict review kept them: 59 titles. Only the title goes in, never an ad's text, employer, place or link.
 
 No label is edited by hand. A correction goes through the same process and ships in the next version.
 
 ## How good it is
 
-People on our team read a stratified sample of 400 labels from the working version, under a strict formal register: 8.1% of the Brazilian labels were wrong (95% interval 5.7% to 11.3%), against 40% of the European Portuguese fallbacks. Skill alternatives were wrong most often, about one in five; the other kinds of label between 4% and 7%. A second read of the same rows by an AI model (Claude Fable 5.2) found 4.4% wrong under common Brazilian usage. The sample predates the later additions (more titles, second attempts, skill-group names, the market titles) and two fixes, which no person has read yet; the dataset's README says so.
+People on our team read a stratified sample of 400 labels from the working version, under a strict formal register: 8.1% of the Brazilian labels were wrong (95% interval 5.7% to 11.3%), against 40% of the European Portuguese fallbacks. Skill alternatives were wrong most often, about one in five; the other kinds of label between 4% and 7%. A second read of the same rows by an AI model (Claude Fable 5.2) found 4.4% wrong under common Brazilian usage.
+
+The team then read 300 of the labels added later. Skill-group names and second attempts at skills fared best; the market titles fared worst, with 28 of 60 wrong. Every label the team found wrong or unsure was corrected to the formal label it gave, or removed, and the market titles were cleaned by rule and given a strict formal review, which kept 59 of 263.
 
 We also measured COBRA where it matters, as a search layer. Its occupation labels were added to the index of our retriever, beside ESCO's, and tested on 395 current Brazilian job-ad titles. The titles were found by searching job boards with COBRA's labels and with the ads' own most frequent titles, the same way as the market titles but never one of them, so their wording is the employers'; three model families chose the occupation each one names. The right ISCO-08 unit group came first for:
 
 - **ESCO's labels alone:** 58.7%
-- **With COBRA's labels:** **66.6%** (+7.8 points, 95% interval +2.3 to +13.4)
+- **With COBRA's labels:** **65.1%** (+6.3 points, 95% interval +1.5 to +11.1)
 - **With CBO's own titles, added the same way:** 62.3%
 
-Read that table with care: much of COBRA's gain is holding the test's own words. 126 of the 395 titles are COBRA labels word for word, partly by construction, since the search phrases came from COBRA's labels; 111 are CBO titles and 85 ESCO labels. On the 269 titles that are not COBRA labels, COBRA's labels reach 55.8% against 52.8% with ESCO's alone and 53.2% with CBO's titles: +3.0 points (-4.1 to +10.0), no significant gain. CBO's titles show the same pattern: 72.3% on the 148 test titles that are a CBO title, and 56.3% on the rest, below ESCO alone (62.8%). A label set helps most where it holds the words people use, which is what COBRA's market titles and alternatives are for; how far it reaches beyond the words it holds is not yet measured. The model that reads the options afterwards, System One, moves a little (50.1% to 53.7% right): there its caution, not its vocabulary, is the limit. [Its own post](/blog/system-one) covers that model and the competition it was built for.
+Read that table with care: much of COBRA's gain is holding the test's own words. 121 of the 395 titles are COBRA labels word for word, partly by construction, since the search phrases came from COBRA's labels; 111 are CBO titles and 85 ESCO labels. On the 274 titles that are not COBRA labels, COBRA's labels reach 54.4% against 52.6% with ESCO's alone and 53.6% with CBO's titles: +1.8 points (-4.0 to +7.7), no significant gain. CBO's titles show the same pattern: 72.3% on the 148 test titles that are a CBO title, and 56.3% on the rest, below ESCO alone (62.8%). A label set helps most where it holds the words people use, which is what COBRA's market titles and alternatives are for; how far it reaches beyond the words it holds is not yet measured. The model that reads the options afterwards, System One, moves within noise (50.1% to 51.9% right): there its caution, not its vocabulary, is the limit. [Its own post](/blog/system-one) covers that model and the competition it was built for.
 
 ## Using it
 
