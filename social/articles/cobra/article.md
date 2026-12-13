@@ -18,7 +18,7 @@
 
 - To match people to work, software needs to know which job or skill a phrase means, and the lists that exist in Portuguese either follow Portugal's usage or lag behind today's job titles.
 - COBRA gives the occupations and skills of ESCO, the European classification, names in Brazilian Portuguese: nearly all of its 3,039 occupations and 13,939 skills, plus the other titles job ads and CVs use.
-- The names were written by an AI model from the classification's own text and kept only where automatic checks and a second AI model agree; people on our team read a sample of them.
+- The names were written by an AI model from the classification's own text and kept only where automatic checks and a second AI model agree, plus titles that current Brazilian job ads use; people on our team read a sample of them.
 - Used to search current Brazilian job-ad titles, COBRA's names find the right group of jobs more often than the classification's own names alone.
 - It is free to use under CC BY 4.0, and the rest of the article explains how it was built and how to use it.
 
@@ -42,7 +42,7 @@ So COBRA uses CBO only as a reference: to see which jobs Brazil names and to mea
 
 - **occupations_ptBR.csv** (3,039 rows): ESCO's occupation columns, plus the Brazilian preferred label, alternatives, the label's source and the CBO 2002 code
 - **skills_ptBR.csv** (13,939 rows): ESCO's skill columns, plus the Brazilian columns
-- **labels_ptBR.csv** (49,885 rows): one Brazilian label per row, with its role, its source and who decided it
+- **labels_ptBR.csv** (50,148 rows): one Brazilian label per row, with its role, its source and who decided it
 - **skillGroups_ptBR.csv** (640 rows): ESCO's skill groups with Brazilian names
 - **Relations and ISCO-08 groups:** ESCO's relations as they are; ISCO-08 groups with IBGE's Brazilian names
 
@@ -55,20 +55,21 @@ So COBRA uses CBO only as a reference: to see which jobs Brazil names and to mea
 3. **Reviewed by a second model.** Occupation labels that pass the checks are reviewed by GPT Astra 6.3; skill labels by an open model (Qwen3 32B), with GPT Astra 6.3 deciding where they disagree. A label is kept only when the checks and the review agree, and every row says how it was decided.
 4. **A formal register, with the market's words beside it.** Preferred labels use the words Brazilian Portuguese writes as its own. Where the market says it in English, a formal title leads and the market term stays as an alternative: "Instalador de sistemas de chuveiros automáticos de incêndio", with "Instalador de sprinklers" beside it.
 5. **The titles ads and CVs use.** A second pass asked for the other ways ads and CVs name each occupation: "Auxiliar de ...", "Encarregado de ...", short forms. 13,481 of them passed the same checks and reviews.
+6. **Titles from the market.** Titles that current Brazilian job ads use, seen in at least three postings, became alternative labels where three model families named the same occupation and the checks passed: 263 titles. Only the title goes in, never an ad's text, employer, place or link.
 
 No label is edited by hand. A correction goes through the same process and ships in the next version.
 
 ## How good it is
 
-People on our team read a stratified sample of 400 labels from the working version, under a strict formal register: 8.1% of the Brazilian labels were wrong (95% interval 5.7% to 11.3%), against 40% of the European Portuguese fallbacks. Skill alternatives were wrong most often, about one in five; the other kinds of label between 4% and 7%. A second read of the same rows by an AI model (Claude Fable 5.2) found 4.4% wrong under common Brazilian usage. The sample predates version 0.2.0's additions (more titles, second attempts, skill-group names) and two fixes, which no person has read yet; the dataset's README says so.
+People on our team read a stratified sample of 400 labels from the working version, under a strict formal register: 8.1% of the Brazilian labels were wrong (95% interval 5.7% to 11.3%), against 40% of the European Portuguese fallbacks. Skill alternatives were wrong most often, about one in five; the other kinds of label between 4% and 7%. A second read of the same rows by an AI model (Claude Fable 5.2) found 4.4% wrong under common Brazilian usage. The sample predates the later additions (more titles, second attempts, skill-group names, the market titles) and two fixes, which no person has read yet; the dataset's README says so.
 
-We also measured COBRA where it matters, as a search layer. Its occupation labels were added to the index of our retriever, beside ESCO's, and tested on 395 current Brazilian job-ad titles. The titles were found by searching job boards with COBRA's labels and with the ads' own most frequent titles, so their wording is the employers'; three model families chose the occupation each one names. The right ISCO-08 unit group came first for:
+We also measured COBRA where it matters, as a search layer. Its occupation labels were added to the index of our retriever, beside ESCO's, and tested on 395 current Brazilian job-ad titles. The titles were found by searching job boards with COBRA's labels and with the ads' own most frequent titles, the same way as the market titles but never one of them, so their wording is the employers'; three model families chose the occupation each one names. The right ISCO-08 unit group came first for:
 
 - **ESCO's labels alone:** 58.7%
-- **With COBRA's labels:** **64.3%** (+5.6 points, 95% interval +0.8 to +10.6)
+- **With COBRA's labels:** **66.6%** (+7.8 points, 95% interval +2.3 to +13.4)
 - **With CBO's own titles, added the same way:** 62.3%
 
-COBRA ties with Brazil's own classification overall, and its gain comes from the titles that are also CBO titles: on the 247 that are not, ESCO's labels alone reach 62.8%, COBRA's 61.9% and CBO's 56.3%. The model that reads the options afterwards, System One, barely moves (50.1% to 52.9% right, within noise): there its caution, not its vocabulary, is the limit. [Its own post](/blog/system-one) covers that model and the competition it was built for.
+COBRA leads Brazil's own classification by 4.3 points overall, short of significance (-0.5 to +9.4), and the two help in different places. CBO's titles help only on their own strings: on the 148 test titles that are a CBO title they reach 72.3% (COBRA 69.6%, ESCO alone 52.0%), and on the other 247 they fall to 56.3%, below ESCO alone (62.8%), where COBRA reaches 64.8%. The model that reads the options afterwards, System One, moves a little (50.1% to 53.7% right): there its caution, not its vocabulary, is the limit. [Its own post](/blog/system-one) covers that model and the competition it was built for.
 
 ## Using it
 
@@ -78,6 +79,10 @@ The files are CSV, in ESCO's own shape, so code that reads ESCO reads COBRA. The
 - `altLabelsPtBR`, the alternatives, one per line;
 - `labelSourcePtBR`, where the name comes from (generated, ESCO's fallback, or IBGE's name for a group);
 - `cbo2002Code` and `cbo2002Relation`, the occupation's CBO 2002 code and how it was linked.
+
+## About the name
+
+COBRA honours the Brazilian Expeditionary Force, the FEB. In 1943 Brazilians said a snake would sooner smoke a pipe than the FEB go to war. The FEB went, and its soldiers, the *pracinhas*, took the smoking snake as their symbol and "A cobra vai fumar!" ("The snake will smoke!") as their motto. COBRA's logo takes the colours and the smoking snake of the FEB's patch in recognition of the pracinhas. It is not the military insignia and has no tie to the Brazilian Army.
 
 ## Known limits
 
