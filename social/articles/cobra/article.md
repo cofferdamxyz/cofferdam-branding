@@ -19,7 +19,7 @@
 - To match people to work, software needs to know which job or skill a phrase means, and the lists that exist in Portuguese either follow Portugal's usage or lag behind today's job titles.
 - COBRA gives the occupations and skills of ESCO, the European classification, names in Brazilian Portuguese: nearly all of its 3,039 occupations and 13,939 skills, plus the other titles job ads and CVs use.
 - The names were written by an AI model from the classification's own text and kept only where automatic checks and a second AI model agree, plus titles that current Brazilian job ads use; people on our team read a sample of them.
-- Used to search current Brazilian job-ad titles, COBRA's names find the right group of jobs more often than the classification's own names alone.
+- Used to search current Brazilian job-ad titles, COBRA's names find the right group of jobs more often than the classification's own names alone, mostly because they already hold many of those titles word for word.
 - It is free to use under CC BY 4.0, and the rest of the article explains how it was built and how to use it.
 
 Brazilians describe their work in words most classifications do not list. "Encanador" is a plumber everywhere in Brazil, but ESCO, the European classification of occupations and skills, says "canalizador", as Portugal does. A model trained on ESCO's Portuguese meets Brazilian job ads and CVs speaking a different language.
@@ -69,7 +69,7 @@ We also measured COBRA where it matters, as a search layer. Its occupation label
 - **With COBRA's labels:** **66.6%** (+7.8 points, 95% interval +2.3 to +13.4)
 - **With CBO's own titles, added the same way:** 62.3%
 
-COBRA leads Brazil's own classification by 4.3 points overall, short of significance (-0.5 to +9.4), and the two help in different places. CBO's titles help only on their own strings: on the 148 test titles that are a CBO title they reach 72.3% (COBRA 69.6%, ESCO alone 52.0%), and on the other 247 they fall to 56.3%, below ESCO alone (62.8%), where COBRA reaches 64.8%. The model that reads the options afterwards, System One, moves a little (50.1% to 53.7% right): there its caution, not its vocabulary, is the limit. [Its own post](/blog/system-one) covers that model and the competition it was built for.
+Read that table with care: much of COBRA's gain is holding the test's own words. 126 of the 395 titles are COBRA labels word for word, partly by construction, since the search phrases came from COBRA's labels; 111 are CBO titles and 85 ESCO labels. On the 269 titles that are not COBRA labels, COBRA's labels reach 55.8% against 52.8% with ESCO's alone and 53.2% with CBO's titles: +3.0 points (-4.1 to +10.0), no significant gain. CBO's titles show the same pattern: 72.3% on the 148 test titles that are a CBO title, and 56.3% on the rest, below ESCO alone (62.8%). A label set helps most where it holds the words people use, which is what COBRA's market titles and alternatives are for; how far it reaches beyond the words it holds is not yet measured. The model that reads the options afterwards, System One, moves a little (50.1% to 53.7% right): there its caution, not its vocabulary, is the limit. [Its own post](/blog/system-one) covers that model and the competition it was built for.
 
 ## Using it
 
