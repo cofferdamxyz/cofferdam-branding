@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-13 — the X Articles skill
+
+- New `.claude/skills/cofferdam-x-articles` (the founder, 2026-12-13, for the company Grok Bot, workspace decision 0097): an X Article carries a published blog post to X from the source an approved brief names, `social/articles/<slug>/article.md`, and nothing else; no new text, facts, links or pictures. It maps the Markdown to X's draft Article blocks (read on docs.x.com 2026-12-13: `header-two`, lists, `blockquote`, `bold`/`italic`, `link` and `post` entities, code and tables in a `markdown` entity, no inline code style), keeps the `[image: …]` markers and uploads nothing unless the account owner asks, reports differences instead of the text, and saves a draft only on the owner's word in its chat, never publishing. The house rule (the pattern, never our deployment) is restated.
+- `.claude/skills/cofferdam-design`, section 4: one line pointing articles at the new skill. `AGENTS.md` lists it. No token or asset changed; nothing to sync.
+
 ## 2026-12-09 — pictures and clips for X in the design skill
 
 - `.claude/skills/cofferdam-design`: a section on pictures and clips for X (the founder, 2026-12-09, after the Marketing bot's first brief went through the company Grok Bot, workspace decision 0097). They are built from this repository, never generated: the X cover's layout of `social/x-thread-end.html` and the article covers (1600×900, dark, the Obsidian stone fading left, the white horizontal lockup top left, a Geist 700 headline, the Geist Mono foot line with `cofferdam.xyz` and `@cofferdamxyz`), words on the stone and nothing drawn, and a clip as the same layout in motion. A check line follows. No token or asset changed; nothing to sync.

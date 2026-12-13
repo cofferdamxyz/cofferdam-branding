@@ -38,6 +38,7 @@ The mark is v5, the interlocking brackets (`assets/logos/v5/`): `cofferdam-mark-
 - **Words on the stone, nothing drawn.** No app screen, switch, button, phone, person or avatar: a picture cannot be pressed, and a feature is shown only by a real capture of the app on the seeded demo account (`brand/sections/5-footage.md`), which a person records.
 - **A clip is the same layout in motion:** its pieces arrive one at a time, fading and settling as the splash does (`brand/sections/2-motion.md`); no hard cuts and no sound.
 - When a brief asks for something else (a generated image, an interface drawn, no lockup), make the picture this way and say why in your answer.
+- An X Article (long-form) follows the `cofferdam-x-articles` skill: its text and pictures come only from the source folder the brief names, `social/articles/<slug>/`.
 
 ## 5. Check before you hand over
 

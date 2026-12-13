@@ -10,6 +10,7 @@ This repository is the Cofferdam brand. Other repos (cofferdam-app, cofferdam-pa
 | `cofferdam-brand-update` | Change a token, asset, font or guideline and ship it |
 | `cofferdam-seasonal-theme` | Add / schedule / retire a dated seasonal look |
 | `cofferdam-brand-sync` | Pull brand changes into cofferdam-app, cofferdam-pages or coworkers |
+| `cofferdam-x-articles` | Carry a published blog post's `social/articles/<slug>/article.md` into an X Article draft, writing nothing new |
 
 Agents without skill support: read the matching `SKILL.md` directly.
 
