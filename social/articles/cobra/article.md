@@ -42,7 +42,7 @@ So COBRA uses CBO only as a reference: to see which jobs Brazil names and to mea
 
 - **occupations_ptBR.csv** (3,039 rows): ESCO's occupation columns, plus the Brazilian preferred label, alternatives, the label's source and the CBO 2002 code
 - **skills_ptBR.csv** (13,939 rows): ESCO's skill columns, plus the Brazilian columns
-- **labels_ptBR.csv** (45,059 rows): one Brazilian label per row, with its role, its source and who decided it
+- **labels_ptBR.csv** (45,057 rows): one Brazilian label per row, with its role, its source and who decided it
 - **skillGroups_ptBR.csv** (640 rows): ESCO's skill groups with Brazilian names
 - **Relations and ISCO-08 groups:** ESCO's relations as they are; ISCO-08 groups with IBGE's Brazilian names
 
