@@ -6,8 +6,8 @@
   counted as 23 (publish.py prints the count).
 -->
 
-Brazilians write "encanador"; ESCO, the European classification of jobs and skills, says "canalizador".
+Brazilians write "encanador"; ESCO, Europe's classification of jobs and skills, says "canalizador".
 
-COBRA gives ESCO's 3,039 occupations and 13,939 skills Brazilian Portuguese names, including the titles job ads and CVs use. Open, CC BY 4.0: https://github.com/cofferdamxyz/cobra
+COBRA gives ESCO's occupations and skills Brazilian Portuguese names, with the titles job ads and CVs use. Open, CC BY 4.0: https://github.com/cofferdamxyz/cobra
 
 ARTICLE_LINK
