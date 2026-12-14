@@ -443,7 +443,9 @@
       "tile": "l",
       "order": [
         "x-header.png",
-        "x-avatar.png"
+        "x-avatar.png",
+        "slack-emoji-light.png",
+        "slack-emoji-dark.png"
       ],
       "files": {
         "x-header.png": {
@@ -456,6 +458,18 @@
           "name": "x-avatar.png",
           "blob": "5e97d4aa7bc10d3eeec38db22c6ac87e",
           "size": 35822,
+          "type": "image/png"
+        },
+        "slack-emoji-light.png": {
+          "name": "slack-emoji-light.png",
+          "blob": "ea634f68abbb598da88351556758a77a",
+          "size": 7449,
+          "type": "image/png"
+        },
+        "slack-emoji-dark.png": {
+          "name": "slack-emoji-dark.png",
+          "blob": "0f18cea7145c17047058e7de2506e3ea",
+          "size": 7188,
           "type": "image/png"
         }
       }
@@ -532,8 +546,8 @@
   },
   "lastChange": {
     "by": "Ícaro Hoff",
-    "at": "2026-12-03T19:18:44Z",
-    "via": "GitHub · cofferdamxyz/cofferdam-branding@de59311",
-    "note": "Desktop wallpapers (Tile and Ink, dark and light, 5120×2880 and 3456×2234) in a new Desktop group; the v9 greyscale artwork in the asset store (v5 marks, the on-dark lockups, the mark previews, the enterprise avatars, the X picture); the brand book and Motion gain the cofferdam.ai connect pill. The splash preview videos are still the v8 renders."
+    "at": "2026-12-14T21:26:14Z",
+    "via": "GitHub · cofferdamxyz/cofferdam-branding@c137755",
+    "note": "The Slack emoji :cofferdam: (the light greyscale tile, and its dark twin) in the Social group; the GitHub page and the brand book name the bots' colours, the one exception to the monochrome brand (2026-12-08)."
   }
 }

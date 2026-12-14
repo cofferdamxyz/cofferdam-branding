@@ -427,6 +427,20 @@
       "blob": "b2b80b2ae7f00994aebddb57a220df44",
       "size": 33560,
       "type": "image/png"
+    },
+    "assets/social/slack-emoji-light.png": {
+      "group": "Social",
+      "name": "slack-emoji-light.png",
+      "blob": "ea634f68abbb598da88351556758a77a",
+      "size": 7449,
+      "type": "image/png"
+    },
+    "assets/social/slack-emoji-dark.png": {
+      "group": "Social",
+      "name": "slack-emoji-dark.png",
+      "blob": "0f18cea7145c17047058e7de2506e3ea",
+      "size": 7188,
+      "type": "image/png"
     }
   }
 }
