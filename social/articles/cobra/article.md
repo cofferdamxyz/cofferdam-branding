@@ -24,7 +24,7 @@
 
 Brazilians describe their work in words most classifications do not list. "Encanador" is a plumber everywhere in Brazil, but ESCO, the European classification of occupations and skills, says "canalizador", as Portugal does. A model trained on ESCO's Portuguese meets Brazilian job ads and CVs speaking a different language.
 
-[COBRA](https://github.com/cofferdamxyz/cobra), Cofferdam Occupations Brazil, closes that gap. It keeps every concept of [ESCO](https://esco.ec.europa.eu/) (its URI, its ISCO-08 group, its relations between occupations and skills) and adds names in Brazilian Portuguese, written by Cofferdam. It is open under CC BY 4.0, on [GitHub](https://github.com/cofferdamxyz/cobra) and on [Hugging Face](https://huggingface.co/datasets/cofferdamxyz/cobra).
+[COBRA](https://github.com/cofferdamxyz/cobra), Cofferdam Occupations Brazil, closes that gap. It keeps every concept of [ESCO](https://esco.ec.europa.eu/) (its URI, its ISCO-08 group, its relations between occupations and skills) and adds names in Brazilian Portuguese, written by Cofferdam. Version 0.3.0 is open under CC BY 4.0, on [GitHub](https://github.com/cofferdamxyz/cobra) and on [Hugging Face](https://huggingface.co/datasets/cofferdamxyz/cobra).
 
 The design rule: ESCO's concepts, Brazil's words, and every label earned.
 
@@ -65,7 +65,7 @@ People on our team read a stratified sample of 400 labels from the working versi
 
 The team then read 300 of the labels added later. Skill-group names and second attempts at skills fared best; the market titles fared worst, with 28 of 60 wrong. Every label the team found wrong or unsure was corrected to the formal label it gave, or removed, and the market titles were cleaned by rule and given a strict formal review, which kept 59 of 263.
 
-We also measured COBRA where it matters, as a search layer. Its occupation labels were added to the index of our retriever, beside ESCO's, and tested on 395 current Brazilian job-ad titles. The titles were found by searching job boards with COBRA's labels and with the ads' own most frequent titles, the same way as the market titles but never one of them, so their wording is the employers'; three model families chose the occupation each one names. The right ISCO-08 unit group came first for:
+We also measured COBRA where it matters, as a search layer. Its occupation labels were added to the index of our retriever, beside ESCO's, and tested on 395 current Brazilian job-ad titles. The titles were found by searching current Brazilian job postings, through [Firecrawl](https://www.firecrawl.dev/)'s job search, with COBRA's labels and with the ads' own most frequent titles, the same way as the market titles but never one of them, so their wording is the employers'; three model families chose the occupation each one names. The right ISCO-08 unit group came first for:
 
 - **ESCO's labels alone:** 58.7%
 - **With COBRA's labels:** **65.1%** (+6.3 points, 95% interval +1.5 to +11.1)

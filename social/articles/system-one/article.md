@@ -83,7 +83,9 @@ The probe and the official titles point the same way: the next gains are in the 
 ## Try it
 
 - The demo and the write-up: [huggingface.co/spaces/cofferdamxyz/cofferdam-system-one](https://huggingface.co/spaces/cofferdamxyz/cofferdam-system-one)
+- The results at a glance: [cofferdam-system-one.lovable.app](https://cofferdam-system-one.lovable.app)
 - The models: [`cofferdamxyz/cofferdam-e2b-system-one`](https://huggingface.co/cofferdamxyz/cofferdam-e2b-system-one) and [`cofferdamxyz/cofferdam-embeddinggemma-2-occupations`](https://huggingface.co/cofferdamxyz/cofferdam-embeddinggemma-2-occupations), from Google's Gemma models (Apache-2.0)
 - The code: [`occupations/` in our competition repository](https://github.com/CofferdamDev/halo/tree/work/occupations), where one command scores a model on all 37,145 test questions
+- How we built it: the coding-agent sessions behind the entry, cleaned of private data, at [`cofferdamxyz/cofferdam-system-one-trajectories`](https://huggingface.co/datasets/cofferdamxyz/cofferdam-system-one-trajectories)
 
 This post uses the ESCO classification of the European Commission and information from the O*NET 31.0 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), used under the CC BY 4.0 license; O*NET® is a trademark of USDOL/ETA. ISCO-08 codes and group titles © 2012 International Labour Organization.
