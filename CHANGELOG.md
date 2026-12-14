@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-14 — the White Circle Halo entry's showcase picture
+
+- `social/posts/white-circle-halo/render.py` draws `models-and-cobra.png` for the entry's post on Discord and X: the X cover's layout (1600x900 at 2x, the stone fading left, the lockup, a Geist 700 headline, the Geist Mono foot line) with three columns of words, the retriever, System One and COBRA, each with its one figure from the write-up. Words on the stone, nothing drawn; COBRA's emblem in its own colours beside its name (workspace decision 0132 ruling 9). No token or asset changed; nothing to sync.
+
 ## 2026-12-14 — covers for the System One and COBRA articles
 
 - `social/articles/system-one/render.py` and `social/articles/cobra/render.py` draw the two articles' covers in the XMTP and Lockkeeper articles' shape (1500x600 at 2x, X's 5:2; the obsidian stone fading left, the white lockup top left, a Geist 700 headline, `cofferdam.xyz` bottom left), every word the post's. System One has no mark, so its right side is the post's headline result in Geist Mono (0.558 → 0.739 on 37,145 held-out questions). COBRA's right side is COBRA's own emblem in its own colours, copied verbatim from `cofferdamxyz/cobra` at 07277c0 (`cobra-emblem.svg`): COBRA's identity sits outside the monochrome rule (workspace decision 0132 ruling 9), the one coloured thing on the cover. COBRA also gets `00-cover-pt-br.png` for its Brazilian Portuguese post on the site. The covers reach `cofferdam-pages` as `public/blog/<slug>/cover.webp` (2400x960). No token or asset of the brand changed; nothing to sync.
