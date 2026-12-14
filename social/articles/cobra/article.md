@@ -2,7 +2,7 @@
   X Article for the Cofferdam account, from the blog post cofferdam.xyz/blog/cobra (cofferdam-pages,
   content/blog/cobra.mdx; a draft, not yet published). Not yet on X; it goes out after the post is live
   (workspace decision 0094).
-  Cover: not made yet (5:2, rendered like the other articles' covers).
+  Cover: 00-cover.png (render.py; 3000x1200, X's 5:2), the blog post's cover.webp; 00-cover-pt-br.png is the Portuguese post's cover on the site only.
   publish.py turns this file and launch-post.md into paste.html, a page to copy from for X's editor.
 
   House rule (the founder, 2026-11-22): purely technical and informational. It explains the pattern, not our
