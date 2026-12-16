@@ -174,7 +174,7 @@
     },
     "spring": {
       "snappy": {
-        "damping": 18,
+        "damping": 26.5,
         "stiffness": 220,
         "mass": 0.8
       },
@@ -184,7 +184,7 @@
         "mass": 1
       },
       "bouncy": {
-        "damping": 12,
+        "damping": 23.7,
         "stiffness": 200,
         "mass": 0.7
       }

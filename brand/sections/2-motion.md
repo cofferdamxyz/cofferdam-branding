@@ -10,9 +10,9 @@ Base's principle: motion is **purposeful, physical and Square-led**. It explains
 | `base` | 260ms | Fades, scale-ins, most transitions, scene swaps |
 | `slow` | 380ms | Sheets rising (and the chat's top sheet dropping), the Square-wipe, stage reveals |
 | `slower` | 520ms | Hero reveals; the longest change inside website footage |
-| spring `snappy` | damping 18 · stiffness 220 · mass 0.8 | Taps, toggles, grid cells |
+| spring `snappy` | damping 26.5 · stiffness 220 · mass 0.8 | Taps, toggles, grid cells, a finger's snap-back |
 | spring `soft` | damping 22 · stiffness 140 · mass 1 | Sheets, cards settling |
-| spring `bouncy` | damping 12 · stiffness 200 · mass 0.7 | Celebrations only |
+| spring `bouncy` | damping 23.7 · stiffness 200 · mass 0.7 | Retired (kept for old callers) |
 | ease `out` | ease-out cubic, `cubic-bezier(0.33, 1, 0.68, 1)` | Entrances |
 | ease `in` | ease-in cubic, `cubic-bezier(0.32, 0, 0.67, 0)` | Exits |
 | ease `inOut` | ease-in-out cubic, `cubic-bezier(0.65, 0, 0.35, 1)` | Choreographed moves (the Square-wipe), scene steps |
@@ -20,12 +20,13 @@ Base's principle: motion is **purposeful, physical and Square-led**. It explains
 The website reads the same tokens from `brand.generated.css`, so it moves like the app:
 
 - `--cd-duration-fast | base | slow | slower` and `--cd-ease-out | in | in-out`.
-- `--cd-spring-snappy | soft | bouncy`: each spring as a CSS `linear()` curve, simulated from the app's spring values by `scripts/build.mjs`, with its settle time as `--cd-spring-<name>-duration` (snappy 693ms with a 5% overshoot, soft 666ms with none, bouncy 836ms with 15%). Use a spring curve with its own duration, `transition: transform var(--cd-spring-snappy-duration) var(--cd-spring-snappy)`, and no JavaScript animation loop is needed for a physical feel.
+- `--cd-spring-snappy | soft | bouncy`: each spring as a CSS `linear()` curve, simulated from the app's spring values by `scripts/build.mjs`, with its settle time as `--cd-spring-<name>-duration` (snappy 609ms, soft 666ms, bouncy 603ms, none with an overshoot). Use a spring curve with its own duration, `transition: transform var(--cd-spring-snappy-duration) var(--cd-spring-snappy)`, and no JavaScript animation loop is needed for a physical feel.
 - `--cd-scroll-parallax-max` (48px) and `--cd-scroll-inset-radius` (`radius-xl`) for scroll, `--cd-video-aspect` for footage (`tokens/brand.json` → `web.scroll`, `web.video`).
 
 ## Rules everywhere
 
 - Springs for physical things; timing curves for choreographed sequences. Enter with ease-out, exit with ease-in.
+- **No overshoot, no bounce** (the founder, 2026-12-15: "bouncing is not something we have in our app"): every spring is critically damped (damping = 2·√(stiffness·mass)), so it settles as quickly with no swing past its target; no spring pops (`ZoomIn.springify()`) and no shakes. `bouncy` is retired.
 - Signature transitions (Square-wipe, Center-burst, Grid-mosaic, Type-scramble) are for hero moments only: account ready, verified, first payment received.
 - Grid entrances stagger 40ms per cell. Center-burst holds 120ms before collapsing.
 - One motion language: things arrive by fading and settling, change by cross-fading, and leave by fading. No hard cuts in footage, no wipes except the Square-wipe, no bounce outside celebrations.

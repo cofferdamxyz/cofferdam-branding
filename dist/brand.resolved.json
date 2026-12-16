@@ -1,9 +1,9 @@
 {
   "brandVersion": 9,
   "tokensVersion": 9,
-  "commit": "38def97",
+  "commit": "7a608c0",
   "season": null,
-  "builtFor": "12-14",
+  "builtFor": "12-16",
   "colors": {
     "dark": {
       "bg": "#000000",
@@ -441,7 +441,7 @@
     },
     "spring": {
       "snappy": {
-        "damping": 18,
+        "damping": 26.5,
         "stiffness": 220,
         "mass": 0.8
       },
@@ -451,7 +451,7 @@
         "mass": 1
       },
       "bouncy": {
-        "damping": 12,
+        "damping": 23.7,
         "stiffness": 200,
         "mass": 0.7
       }
