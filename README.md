@@ -40,6 +40,8 @@ edit tokens / brand / assets  ──►  node scripts/build.mjs  ──►  dist
 
 A seasonal theme is just an overlay file with a date window: the daily run switches it on and off and opens the PRs, so agents (and people) see it arrive as a reviewable diff.
 
+The build records the committed brand input trees and their source revision in `dist/source.json`. Keep this file with the generated output. Rebuilding the same inputs preserves the source stamp across output, documentation and tooling commits, including shallow checkouts. Local input edits show as `uncommitted`. After committing input changes, rebuild from the clean revision. The build date and seasonal selection still follow the requested day.
+
 ## Commands
 
 ```bash

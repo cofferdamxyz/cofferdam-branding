@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-19 — generated branding refresh
+
+- Refresh the motion guide and preserve the source revision across generated-only commits. No brand inputs changed.
+
 ## 2026-12-14 — the Slack emoji
 
 - `scripts/render-slack.py` draws the Slack workspace emoji `:cofferdam:` from the current tokens and the v5 geometry: `assets/social/slack-emoji-light.png`, the light greyscale icon tile on a rounded square with transparent corners, 128×128 and about 7 KB (Slack asks for a square under 128 KB), the one to upload since it matches the workspace icon and holds in both Slack themes, and `slack-emoji-dark.png`, the dark tile. The mark sits as on the GitHub avatars, with the tile's edge (`chain-tile-edge`) as a hairline. Pillow, not Playwright: the art is a gradient and four polygons, drawn at 1024 and downsampled. `brand/asset-groups/Social.md`, `assets/README.md` and the README list it. No token changed; nothing to sync; upload by hand in Slack's Customize workspace, Emoji.
