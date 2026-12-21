@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-21 — Cofferdam Dev launcher exception
+
+- The founder approved four gold V5 faces on Canary yellow for the native
+  development launcher only (0171). Keep the light-ground order, existing
+  masks and adaptive safe zone. Product UI, splash, QA and store art stay
+  monochrome. OS tinting can override launcher colors.
+- With sharp 0.35.5 available to Node, run `node scripts/render-canary.mjs
+  ../cofferdam-app/assets` from this repository to regenerate the Dev
+  assets. The app's adaptive background must match the palette ground.
+
 ## 2026-12-19 — generated branding refresh
 
 - Refresh the motion guide and preserve the source revision across generated-only commits. No brand inputs changed.
