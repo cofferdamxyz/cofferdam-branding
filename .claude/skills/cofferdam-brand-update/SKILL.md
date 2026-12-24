@@ -35,6 +35,10 @@ node scripts/build.mjs              # write dist/
 node scripts/sync.mjs               # dry run: which consumer files would change
 python3 scripts/make-logos.py       # if a mark-* / mark-mono-* / fg token changed (the build flags stale logo files)
 python3 scripts/render-previews.py  # if mark or splash tokens changed: icon previews, splash videos, keyframes
+python3 scripts/render-github.py    # if a tile or mark token changed: the avatars and the profile banners
+python3 scripts/render-desktop.py   # if a tile or mark token changed: the desktop wallpapers
+uv run --with pillow python scripts/render-slack.py   # if a tile or mark token changed: the Slack emoji
+sh scripts/render-bots/render.sh <bot> <states>       # if the tile changed: each bot's face (set the ground in scripts/render-bots/avatar.html first)
 ```
 
 The build fails on any new text/ground pair under 4.5:1. If a real brand decision must miss it, add the pair to `KNOWN` in `scripts/build.mjs` AND say so in the token's usage note.

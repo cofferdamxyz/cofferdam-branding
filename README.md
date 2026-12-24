@@ -7,7 +7,8 @@ tokens/tokens.json        colours (dark + light), type, spacing, radii, shadows,
 tokens/brand.json         wallpapers, motion, defaults, website focus ring/texture, the retired accent options (Ink only)
 themes/seasonal/*.json    dated overlays (Christmas example included, disabled)
 brand/                    the brand book (README.md + sections/)
-assets/                   logos (v5 + legacy, Lockkeeper's mark), wallpapers, website textures, partner marks (Base, Self), social profile art
+assets/                   logos and lockups, GitHub avatars and bots' faces, social art, desktop and app wallpapers, website textures, partner and coin marks
+                          start at assets/README.md, "Find it fast": what to take for each need
 motion/splash/            the launch splash (Expo + Reanimated) and its preview renders
 fonts/                    Geist + Geist Mono
 components/               web reference renditions of the app's UI kit (for the design-system artifact)
@@ -52,10 +53,21 @@ node scripts/build.mjs --season=christmas   # force a season (or --season=none)
 node scripts/sync.mjs                       # dry run against ../cofferdam-app and ../cofferdam-pages
 node scripts/sync.mjs --write               # copy generated files into them
 python3 scripts/make-logos.py               # after a mark-* / mark-mono-* change (needs fontTools + brotli)
-python3 scripts/render-previews.py          # after a mark or splash change (needs Playwright + ffmpeg)
+python3 scripts/render-previews.py          # after a mark or splash change (needs Playwright, Pillow + ffmpeg)
+python3 scripts/render-github.py            # the GitHub avatars and profile banners, after a tile or mark change (needs Playwright)
 python3 scripts/render-social.py            # the X header and picture, after a texture, type or icon-tile change (needs Playwright)
 python3 scripts/render-desktop.py           # the desktop wallpapers, after a tile, mark or ground change (needs Playwright)
 uv run --with pillow python scripts/render-slack.py  # the Slack emoji, after an icon-tile or mark change
+sh scripts/render-bots/render.sh ops idle   # a bot's face, after a tile change (needs ../coworkers installed and Chrome)
+```
+
+None of the Python tools need installing: `uv` fetches them for one run.
+
+```bash
+uv run --with fonttools --with brotli python scripts/make-logos.py
+uv run --with playwright playwright install chromium            # once
+uv run --with playwright python scripts/render-github.py        # likewise render-desktop.py, render-social.py
+uv run --with playwright --with pillow python scripts/render-previews.py   # ffmpeg on PATH
 ```
 
 Node 20+, no dependencies.
