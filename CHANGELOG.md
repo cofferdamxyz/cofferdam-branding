@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-24 — generated output stamped with its source
+
+- The tokens v10 commit built `dist/` before it was committed, so the generated files said "uncommitted" and `dist/source.json` still named the previous revision. Rebuilt from the committed inputs; no brand input changed.
+
 ## 2026-12-23 — a lighter dark tile and a silver mark (tokens v10)
 
 - The greyscale tile is a little lighter in dark and its mark is silver: `tile-mono-from` #35363B and `tile-mono-to` #26272B (they were #26272C and #141518), `splash-bg` #2D2E33, the tile's middle (it was #1C1D21), and `mark-mono-a-arm` #F2F2F4, `mark-mono-a-stem` #E0E0E4, `mark-mono-b-arm` #C6C6CC, `mark-mono-b-stem` #B0B0B7 (they were #DEDEE2, #C4C4CA, #9A9AA1 and #82828A). The founder asked for it on the app icon: on a dark home screen the tile read as black and the mark as dull. Light values are unchanged. `motion/splash/` and the generated logos follow; the brand is still monochrome (decision 0104).
