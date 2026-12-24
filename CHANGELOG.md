@@ -11,6 +11,10 @@
 - Housekeeping: `assets/README.md` opens with "Find it fast", one row per need and the file to take, and gains the folders it left out (`logos/lockups/`, `logos/lockkeeper/`, `github/`, three partners). The README lists every render script and how to run them with `uv` and nothing installed; `cofferdam-brand-update` names the renders a tile or mark change needs.
 - `cofferdam-brand-sync` now says how the app icon's `icon.json` must carry its dark tones: a default entry and a dark entry with no plain `fill`, or Icon Composer ignores them.
 
+## 2026-12-23 — the development pipeline article
+
+- `social/articles/development-pipeline/` holds the X Article and the thread for the blog post "Our development pipeline, hop by hop": `article.md`, `launch-post.md` (seven posts), `publish.py` (Lockkeeper's, with a copy button for each post of the thread) and `render.py`, which draws the cover (1500x600 at 2x, X's 5:2; the obsidian stone, the white lockup, "Hop by hop." in Geist 700, the connector's key exchange in Geist Mono on the right) and three diagrams (the connections, what was checked and what was not, a development build). A heavy line or a lighter card means a hybrid key exchange checked on that session, and nothing else does: the server's tunnel connector and the Tailscale sessions of one laptop and two phones. The test iPhone's request to one endpoint is drawn as an offer, and SSH's own key exchange as not measured. `render.py` drops the relative `@font-face` lines of `dist/tokens.css`, which fail from an article's folder and could leave a picture without its text. The cover and two of the diagrams reach `cofferdam-pages` as `public/blog/development-pipeline/*.webp`. No token or asset of the brand changed; nothing to sync.
+
 ## 2026-12-19 — generated branding refresh
 
 - Refresh the motion guide and preserve the source revision across generated-only commits. No brand inputs changed.
