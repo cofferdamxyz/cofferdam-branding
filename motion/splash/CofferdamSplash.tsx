@@ -28,7 +28,7 @@ const AnimatedPath = Animated.createAnimatedComponent(Path);
 // The native splash must be a plain colour with the SAME value, so the first frame is seamless.
 const THEME = {
   light: { base: '#EBEBED', from: '#F7F7F8', to: '#DCDCE0' },
-  dark: { base: '#1C1D21', from: '#26272C', to: '#141518' },
+  dark: { base: '#2D2E33', from: '#35363B', to: '#26272B' },
 } as const;
 
 function Piece({ piece, t, dark }: { piece: MarkPiece; t: SharedValue<number>; dark: boolean }) {

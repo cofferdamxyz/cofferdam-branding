@@ -86,5 +86,5 @@ The app opens on the v5 mark drawing itself, one piece at a time along one conti
 The timeline starts on the overlay's first frame — it never waits for the Reduce Motion query — because the app underneath is usually ready within a second; about 1.4 s in all. (Tightened 2026-10-11 from 2.4 s: the first screen was arriving before the mark was half drawn.)
 
 - The mark spans 74% of the screen width, centred.
-- The ground is the greyscale tile in both themes: paper grey (`splash-bg` #EBEBED) with dark grey tones in light, charcoal (#1C1D21) with light grey tones in dark (decision 0104).
+- The ground is the greyscale tile in both themes: paper grey (`splash-bg` #EBEBED) with dark grey tones in light, charcoal (#2D2E33) with silver tones in dark (decision 0104).
 - The native splash (`app.json`) is a plain colour only — `splash-bg` per theme, no image.
